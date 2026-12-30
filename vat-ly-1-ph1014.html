@@ -377,6 +377,7 @@ var B=g.ax({x0:0,x1:1.3,y0:0,y1:1000,l:W+44,xl:'S',yl:'T (K)'}),X=function(s){re
 var z=pt(k,u);g.cir(A.X(Math.log(z[0])),A.Y(Math.log(z[1])),6,g.c.tx);g.cir(X(z[3]),B.Y(z[2]),6,g.c.tx);
 return['Dãn đẳng nhiệt, nhận Q_c','Dãn đoạn nhiệt','Nén đẳng nhiệt, nhả Q_f','Nén đoạn nhiệt'][k]+'. Hiệu suất 1 − T_f/T_c = '+Math.round(100*(1-p.C/p.H))+'%.'}});
 </script>
+<script src="assets/diem-luu.js"></script>
 <script>
 'use strict';
 (()=>{
@@ -530,16 +531,18 @@ ref:{title:'Tra cứu',short:'Tra cứu',body(p,s){big(p,'Tra cứu');const i=el
  const home=()=>{o.textContent='';hd(o,'Công thức theo bài');list(o,D.lessons.filter(l=>l.F.length).map(l=>({pre:chn(l.ch),t:`Bài ${l.id}. ${l.t}`,v:String(l.F.length),go:()=>push({title:l.t,short:'Công thức',body:b=>{big(b,l.t,'Thử tự dựng lại công thức trước khi tra. Dòng nhỏ bên dưới nói khi nào nó đúng.');list(b,l.F.map(fRow));gap(b,16);btn(b,'Mở bài học',()=>openL(l.id),'g')}})})))};
  i.oninput=()=>{const q=N(i.value.trim());if(q.length<2)return home();ix=ix||{l:D.lessons.map(l=>[N(l.t+' '+txt(l.lead)+' '+$('#t-'+l.id).content.textContent),l]),f:FX.map(f=>[N(txt(f.c[0]+' '+f.c[2])),f]),p:PL.map(e=>[N(txt(e.t)),e])};const w=q.split(/\s+/),h=x=>w.every(k=>x[0].includes(k));o.textContent='';
   const L=ix.l.filter(h).sort((a,b)=>N(b[1].t).includes(q)-N(a[1].t).includes(q)),F=ix.f.filter(h),P=ix.p.filter(h).map(x=>x[1]);if(L.length){hd(o,'Bài học');list(o,L.slice(0,12).map(x=>({pre:chn(x[1].ch),t:`Bài ${x[1].id}. ${x[1].t}`,go:()=>openL(x[1].id)})))}if(F.length){hd(o,'Công thức');list(o,F.slice(0,20).map(x=>fRow(x[1])))}if(P.length){hd(o,'Bài tập');list(o,P.slice(0,20).map(e=>pRow(e,P)))}if(!o.firstChild)o.append(el('div','empty','Không thấy kết quả. Thử từ ngắn hơn, có thể gõ không dấu.'))};home();gear(s)}}};
-function gear(s){const b=el('button','back','Cài đặt');b.onclick=settings;s.right.append(b)}
+/* điểm lưu: SV null nếu chưa tải được assets/diem-luu.js */
+let SV=null;const svAt=()=>{const a=stack();return a&&a.length?a.at(-1).opt:{title:'Lúc mở trang'}};const svIc=s=>{if(SV)SV.icon(s.right)};
+function gear(s){svIc(s);const b=el('button','back','Cài đặt');b.onclick=settings;s.right.append(b)}
 function settings(){sheet(b=>{b.append(el('h2','sec','Cài đặt'));hd(b,'Giao diện');seg(b,['Tự động','Sáng','Tối'],['auto','light','dark'].indexOf(TH),i=>{TH=['auto','light','dark'][i];put('ph-theme',i?TH:null);theme()});hd(b,'Cỡ chữ');seg(b,['Nhỏ','Vừa','Lớn','Rất lớn'],[15,17,19,21].indexOf(FS),i=>{FS=[15,17,19,21][i];put('ph-fs',FS);theme()});
- hd(b,'Dữ liệu học');list(b,[{t:'Lưu tiến độ ra tệp',nc:1,go:()=>{const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:D.code,...S})],{type:'application/json'}));a.download=KEY+'-tien-do.json';a.click()}},{t:'Nạp tiến độ từ tệp',nc:1,go:()=>{const f=el('input');f.type='file';f.accept='.json';f.onchange=async()=>{try{const o=JSON.parse(await f.files[0].text());if(!o.done||!o.c)throw 0;const k=Object.keys(o.done),nm=f.files[0].name.match(/PH\d{4}/);if((o.app||nm&&nm[0]||D.code)!==D.code)return toast('Đây là tệp tiến độ của môn khác');delete o.app;ask('Nạp tiến độ?',`Tệp có ${k.length} bài đã học, máy này đang có ${Object.keys(S.done).length} bài. Tiến độ trên máy sẽ được thay bằng tệp này.`,'Nạp',()=>{S=Object.assign(BLANK(),o);save();hide();fresh();toast('Đã nạp tiến độ')})}catch(e){toast('Tệp này không phải tệp tiến độ')}};f.click()}},{t:'<span style="color:var(--red)">Xóa toàn bộ tiến độ</span>',nc:1,go:()=>ask('Xóa tiến độ?',`Toàn bộ tiến độ ${D.code} trong trình duyệt này sẽ mất. Không hoàn tác được nếu chưa lưu ra tệp.`,'Xóa',()=>{S=BLANK();save();hide();fresh();toast('Đã xóa tiến độ')})}]);
+ hd(b,'Dữ liệu học');list(b,[{t:'Điểm lưu và sao lưu',s:'Quay lại mốc cũ, chuyển sang máy khác',go:()=>{hide();SV?SV.open():toast('Chưa tải được phần này. Kiểm tra mạng rồi mở lại trang.')}},{t:'<span style="color:var(--red)">Xóa toàn bộ tiến độ</span>',nc:1,go:()=>ask('Xóa tiến độ?',`Toàn bộ tiến độ ${D.code} trong trình duyệt này sẽ mất. Các điểm lưu vẫn còn, nên hãy lưu một điểm trước nếu có thể bạn sẽ cần lại.`,'Xóa',()=>{S=BLANK();save();hide();fresh();toast('Đã xóa tiến độ')})}]);
  b.append(el('div','ft','Tiến độ nằm trong trình duyệt của máy này, không gửi đi đâu.'));gap(b,14);btn(b,'Xong',hide)})}
 function fresh(){Object.values(stacks).forEach(st=>{const s=st.at(-1);if(s.opt.live)redraw(s)})}
 function chap(i){return{title:cname(i),short:'Phần '+i,live:1,body(p){big(p,cname(i),csub(i));list(p,inCh(i).map(l=>({pre:tick(S.done[l.id]),t:`Bài ${l.id}. ${l.t}`,s:l.lead,go:()=>openL(l.id)})));const E=PL.filter(e=>e.ch==i).sort((a,b)=>a.lv-b.lv);if(E.length){hd(p,`Bài tập của phần này (${E.length})`);list(p,E.map(e=>pRow(e,E)))}}}}
 
 /* bài học */
 const SEC={'nghi-truoc':['guess','Nghĩ trước khi đọc'],'y-tuong':['idea','Ý tưởng chính'],'vi-sao':['why','Vì sao lại như vậy'],'nho-lai':['recall','Giải thích lại, không nhìn bài'],'loi-sai':['warn','Lỗi hay sai']};
-function openL(id,rep){const l=les[id];if(!l)return;if(shOn())hide();push({title:l.t,short:'Bài '+id,prog:1,body(p,s){S.last=id;save();s.lazy=true;p.append(el('div','kick',`Bài ${id} · ${l.muc}`));big(p,l.t,l.lead);math(p);const a=el('div','art'),toc=[],c=$('#t-'+id).content;p.append(a);let bk;
+function openL(id,rep){const l=les[id];if(!l)return;if(shOn())hide();push({title:l.t,short:'Bài '+id,prog:1,lid:id,body(p,s){svIc(s);S.last=id;save();s.lazy=true;p.append(el('div','kick',`Bài ${id} · ${l.muc}`));big(p,l.t,l.lead);math(p);const a=el('div','art'),toc=[],c=$('#t-'+id).content;p.append(a);let bk;
  $$('.les>section',c).forEach((x,i)=>{const t=$('h2',x).innerHTML,k=x.id;if(k=='bai-tap'||k=='cong-thuc'){const b=$('.bk',x);if(b)bk=b.innerHTML;return}
   const n=x.cloneNode(true),b0=$('.bk',n);if(b0){bk=b0.innerHTML;b0.remove()}n.removeAttribute('id');$('h2',n).remove();dress(n);const w=el('section'),m=SEC[k];
   if(k=='trac-nghiem'){w.append(el('h2','',t));$$('.q',n).forEach((q,j)=>w.append(quizCard(QI[q.dataset.q],{head:'Câu '+(j+1),lazy:1})))}
@@ -587,6 +590,10 @@ function review(p,s,L){L=L.slice();const tot=L.length,seen=new Set;const dr=()=>
  let gone=false;const g=grades(c.id,k=>{if(gone)return;gone=true;L.shift();if(k==0)L.splice(Math.min(4,L.length),0,c);f.animate([{transform:'none',opacity:1},{transform:`translateX(${k<2?-70:70}%) rotate(${k<2?-9:9}deg)`,opacity:0}],{duration:RM?1:260,easing:'ease-in',fill:'forwards'}).onfinish=dr},1);
  const sb=btn(p,'Lật thẻ',()=>flip()),flip=()=>{const on=f.classList.toggle('fl');$('.fb',f).setAttribute('aria-hidden',!on);$('.fa',f).setAttribute('aria-hidden',on);if(sb.isConnected)sb.replaceWith(g)};f.onclick=flip;f.onkeydown=e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();flip()}}};dr()}
 
+if(window.DiemLuu)SV=DiemLuu({app:D.code,name:'Vật lí 1',slug:D.code.toLowerCase(),key:KEY,get:()=>S,set:o=>{S=Object.assign(BLANK(),o);save();return get(KEY)===raw},busy:running,
+ sum:()=>({n:D.lessons.filter(l=>S.done[l.id]).length,t:D.lessons.length,wrong:Q.filter(q=>S.q[q.id]===0).length,any:['done','q','p','c'].some(k=>Object.keys(S[k]||{}).length)}),
+ where:()=>{const o=svAt();return o.lid?'Bài '+o.lid:txt(o.title)},hash:()=>svAt().lid?'#bai-'+svAt().lid:'',
+ old:(o,nm)=>{const m=nm.match(/PH\d{4}/);if(!o.c)return'File này không phải file lưu của trang.';if((o.app||m&&m[0]||D.code)!==D.code)return'Đây là file lưu của môn khác, không phải Vật lí 1.';delete o.app;return o}});
 if(location.hash)var H0=location.hash;history.replaceState({g:0},'');tabs();go('learn');const m0=H0&&H0.match(/^#bai-(\d\d)$/);if(m0)openL(m0[1]);if(H0=='#on-the')go('cards');
 window.__app={openL,openP,go,back,push,exam,PB,PL,Q,SM,D,CARDS,ROOT,review,quizSet,top,stack,flush,busy:()=>busy,S:()=>S};
 })();
