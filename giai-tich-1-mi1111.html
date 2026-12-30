@@ -1967,28 +1967,22 @@ main.container{padding-left:26px;padding-right:26px}
 @media print{.sk-hero,.sk-pr{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 /*<SKIN*/</style>
-<!-- Chuyển trang kiểu iOS giữa menu và môn học. Trình duyệt chưa hỗ trợ thì mở trang như thường. -->
+<!-- Chuyển trang bằng hiệu ứng mờ dần giữa menu và môn học. Trình duyệt chưa hỗ trợ thì mở trang như thường. -->
 <link rel="expect" href="#page-ready" blocking="render">
 <style>
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 html[data-hub] *{view-transition-name:none!important}
-html[data-hub]::view-transition{background:#000}
-html[data-hub]::view-transition-group(root){animation-duration:.48s}
+html[data-hub]::view-transition-group(root){animation-duration:.36s}
 html[data-hub]::view-transition-image-pair(root){isolation:auto}
-html[data-hub]::view-transition-old(root),html[data-hub]::view-transition-new(root){mix-blend-mode:normal;opacity:1;animation:.48s cubic-bezier(.32,.72,0,1) both}
-html[data-hub=push]::view-transition-old(root){animation-name:hub-under;z-index:1}
-html[data-hub=push]::view-transition-new(root){animation-name:hub-in;z-index:2}
-html[data-hub=pop]::view-transition-old(root){animation-name:hub-in;animation-direction:reverse;animation-timing-function:cubic-bezier(1,0,.68,.28);z-index:2}
-html[data-hub=pop]::view-transition-new(root){animation-name:hub-under;animation-direction:reverse;animation-timing-function:cubic-bezier(1,0,.68,.28);z-index:1}
-@keyframes hub-in{from{transform:translateX(100%)}to{transform:none}}
-@keyframes hub-under{from{transform:none;filter:none}to{transform:translateX(-26%);filter:brightness(.9)}}
+html[data-hub]::view-transition-old(root),html[data-hub]::view-transition-new(root){mix-blend-mode:normal;opacity:1;animation:none}
+html[data-hub]::view-transition-new(root){animation:hub-fade .36s cubic-bezier(.25,.1,.25,1) both}
+@keyframes hub-fade{from{opacity:0}to{opacity:1}}
 </style>
 <script>
-(function(){var D=1,R=document.documentElement,K='hub_depth';
-addEventListener('pageswap',function(e){try{sessionStorage.setItem(K,D)}catch(x){}if(e.viewTransition)R.dataset.hub='out'});
-addEventListener('pagereveal',function(e){delete R.dataset.hub;if(!e.viewTransition)return;var p=null;try{p=sessionStorage.getItem(K)}catch(x){}
-if(p===null||+p===D){e.viewTransition.skipTransition();return}
-R.dataset.hub=+p<D?'push':'pop';var f=function(){delete R.dataset.hub};e.viewTransition.finished.then(f,f)});
+(function(){var R=document.documentElement;
+addEventListener('pageswap',function(e){if(e.viewTransition)R.dataset.hub=''});
+addEventListener('pagereveal',function(e){delete R.dataset.hub;if(!e.viewTransition)return;
+R.dataset.hub='';var f=function(){delete R.dataset.hub};e.viewTransition.finished.then(f,f)});
 })();
 </script>
 </head>
