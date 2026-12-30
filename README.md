@@ -1,5 +1,6 @@
-# Toán và Vật lí đại cương
+# Web tự học
 
-Web: https://lmolmao85-oss.github.io/giai-tich-1-mi1111-2-tuan/
+Hai web tách riêng, mỗi học phần là một file HTML:
 
-`index.html` là trang chọn môn. Mỗi học phần là một file HTML riêng.
+- Toán và Vật lí: https://lmolmao85-oss.github.io/giai-tich-1-mi1111-2-tuan/
+- Chuyên ngành (`chuyen-nganh/`): https://lmolmao85-oss.github.io/giai-tich-1-mi1111-2-tuan/chuyen-nganh/

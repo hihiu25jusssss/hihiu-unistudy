@@ -38,6 +38,31 @@ a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 footer{margin:28px 6px 0;color:var(--tx2);font-size:14px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<script type="speculationrules">{"prefetch":[{"where":{"selector_matches":".c, .last"},"eagerness":"moderate"}]}</script>
+<!-- Chuyển trang kiểu iOS giữa menu và môn học. Trình duyệt chưa hỗ trợ thì mở trang như thường. -->
+<link rel="expect" href="#page-ready" blocking="render">
+<style>
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+html[data-hub] *{view-transition-name:none!important}
+html[data-hub]::view-transition{background:#000}
+html[data-hub]::view-transition-group(root){animation-duration:.48s}
+html[data-hub]::view-transition-image-pair(root){isolation:auto}
+html[data-hub]::view-transition-old(root),html[data-hub]::view-transition-new(root){mix-blend-mode:normal;opacity:1;animation:.48s cubic-bezier(.32,.72,0,1) both}
+html[data-hub=push]::view-transition-old(root){animation-name:hub-under;z-index:1}
+html[data-hub=push]::view-transition-new(root){animation-name:hub-in;z-index:2}
+html[data-hub=pop]::view-transition-old(root){animation-name:hub-in;animation-direction:reverse;animation-timing-function:cubic-bezier(1,0,.68,.28);z-index:2}
+html[data-hub=pop]::view-transition-new(root){animation-name:hub-under;animation-direction:reverse;animation-timing-function:cubic-bezier(1,0,.68,.28);z-index:1}
+@keyframes hub-in{from{transform:translateX(100%)}to{transform:none}}
+@keyframes hub-under{from{transform:none;filter:none}to{transform:translateX(-26%);filter:brightness(.9)}}
+</style>
+<script>
+(function(){var D=0,R=document.documentElement,K='hub_depth';
+addEventListener('pageswap',function(e){try{sessionStorage.setItem(K,D)}catch(x){}if(e.viewTransition)R.dataset.hub='out'});
+addEventListener('pagereveal',function(e){delete R.dataset.hub;if(!e.viewTransition)return;var p=null;try{p=sessionStorage.getItem(K)}catch(x){}
+if(p===null||+p===D){e.viewTransition.skipTransition();return}
+R.dataset.hub=+p<D?'push':'pop';var f=function(){delete R.dataset.hub};e.viewTransition.finished.then(f,f)});
+})();
+</script>
 </head>
 <body>
 <main>
@@ -49,6 +74,7 @@ footer{margin:28px 6px 0;color:var(--tx2);font-size:14px}
 </main>
 <script>
 (function () {
+  var LAST = 'hub_last';
   /* k: khóa lưu tiến độ, n: số bài, t: cách đọc tiến độ của môn đó */
   var G = [
     ['Toán', [
@@ -76,7 +102,7 @@ footer{margin:28px 6px 0;color:var(--tx2);font-size:14px}
     return Math.min(n, x.n);
   }
   function draw() {
-    var last = null; try { last = localStorage.getItem('hub_last'); } catch (e) {}
+    var last = null; try { last = localStorage.getItem(LAST); } catch (e) {}
     var L = document.getElementById('last'); L.hidden = true;
     document.getElementById('root').innerHTML = G.map(function (g) {
       return '<h2>' + g[0] + '</h2><ul class="grid">' + g[1].map(function (x) {
@@ -87,10 +113,11 @@ footer{margin:28px 6px 0;color:var(--tx2);font-size:14px}
     }).join('');
   }
   document.addEventListener('click', function (e) {
-    var a = e.target.closest('a[href]'); if (a) try { localStorage.setItem('hub_last', a.getAttribute('href')); } catch (x) {}
+    var a = e.target.closest('.c, .last'); if (a) try { localStorage.setItem(LAST, a.getAttribute('href')); } catch (x) {}
   });
-  addEventListener('pageshow', draw); draw();
+  addEventListener('pageshow', function (e) { if (e.persisted) draw(); }); draw();
 })();
 </script>
+<i id="page-ready" hidden></i>
 </body>
 </html>
