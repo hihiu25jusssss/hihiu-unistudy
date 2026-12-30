@@ -38,23 +38,28 @@ a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 footer{margin:28px 6px 0;color:var(--tx2);font-size:14px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<script type="speculationrules">{"prefetch":[{"where":{"selector_matches":".c, .last"},"eagerness":"moderate"}]}</script>
-<!-- Chuyển trang bằng hiệu ứng mờ dần giữa menu và môn học. Trình duyệt chưa hỗ trợ thì mở trang như thường. -->
+<!-- Mờ dần giữa menu và môn học: trang cũ mờ đi ngay khi chạm, trang mới dựng xong mới hiện dần -->
 <link rel="expect" href="#page-ready" blocking="render">
 <style>
-@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
-html[data-hub] *{view-transition-name:none!important}
-html[data-hub]::view-transition-group(root){animation-duration:.36s}
-html[data-hub]::view-transition-image-pair(root){isolation:auto}
-html[data-hub]::view-transition-old(root),html[data-hub]::view-transition-new(root){mix-blend-mode:normal;opacity:1;animation:none}
-html[data-hub]::view-transition-new(root){animation:hub-fade .36s cubic-bezier(.25,.1,.25,1) both}
-@keyframes hub-fade{from{opacity:0}to{opacity:1}}
+html.hub-wait body{opacity:0!important}
+#hub-spin{position:fixed;left:50%;top:50%;width:26px;height:26px;margin:-13px;border-radius:50%;border:3px solid rgba(120,120,128,.25);border-top-color:#8e8e93;animation:hub-spin .8s linear infinite}
+@keyframes hub-spin{to{transform:rotate(1turn)}}
 </style>
 <script>
-(function(){var R=document.documentElement;
-addEventListener('pageswap',function(e){if(e.viewTransition)R.dataset.hub=''});
-addEventListener('pagereveal',function(e){delete R.dataset.hub;if(!e.viewTransition)return;
-R.dataset.hub='';var f=function(){delete R.dataset.hub};e.viewTransition.finished.then(f,f)});
+(function(){var R=document.documentElement,K='hub_fade',RM=matchMedia('(prefers-reduced-motion:reduce)').matches,out=null,tm=0,sp=null;
+function reset(){clearTimeout(tm);if(sp){sp.remove();sp=null}if(out){out.cancel();out=null}}
+function show(){if(!R.classList.contains('hub-wait'))return;R.classList.remove('hub-wait');document.body.animate([{opacity:0},{opacity:1}],{duration:300,easing:'ease-out'})}
+/* đợi script của trang dựng xong nội dung; trang có script defer (thư viện từ mạng) thì đã dựng sẵn, không cần đợi */
+window.__hubShow=function(){var g=function(){requestAnimationFrame(function(){requestAnimationFrame(show)});setTimeout(show,400)};document.readyState==='loading'&&!document.querySelector('script[defer]')?addEventListener('DOMContentLoaded',g):g()};
+var t=0;try{t=+sessionStorage.getItem(K);sessionStorage.removeItem(K)}catch(e){}
+if(!RM&&t&&Date.now()-t<2e4){R.classList.add('hub-wait');setTimeout(show,5e3)}
+addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');
+if(!a||out||RM||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target||a.hasAttribute('download')||a.origin!==location.origin||a.pathname===location.pathname)return;
+e.preventDefault();try{sessionStorage.setItem(K,Date.now())}catch(x){}
+setTimeout(function(){location.href=a.href},150);
+out=document.body.animate([{opacity:1},{opacity:0}],{duration:140,easing:'ease-out',fill:'forwards'});
+tm=setTimeout(function(){sp=document.createElement('div');sp.id='hub-spin';R.appendChild(sp);tm=setTimeout(reset,15e3)},500)});
+addEventListener('pageshow',function(e){if(e.persisted)reset()});
 })();
 </script>
 </head>
@@ -112,6 +117,20 @@ R.dataset.hub='';var f=function(){delete R.dataset.hub};e.viewTransition.finishe
   addEventListener('pageshow', function (e) { if (e.persisted) draw(); }); draw();
 })();
 </script>
+<script>
+/* Tải sẵn các môn vào bộ nhớ đệm khi menu rảnh, và ngay khi chạm vào một môn */
+(function () {
+  var got = {}, C = navigator.connection || {};
+  function warm(u) { if (got[u]) return Promise.resolve(); got[u] = 1; return fetch(u, { priority: 'low' }).then(function (r) { return r.blob(); }).catch(function () { got[u] = 0; }); }
+  addEventListener('pointerdown', function (e) { var a = e.target.closest('.c, .last'); if (a) warm(a.href); }, { passive: true });
+  addEventListener('load', function () {
+    if (C.saveData || /2g|3g/.test(C.effectiveType || '')) return;
+    var L = [].map.call(document.querySelectorAll('.last:not([hidden]), .c'), function (a) { return a.href; });
+    setTimeout(function next() { var u = L.shift(); if (u) warm(u).then(next); }, 300);
+  });
+})();
+</script>
 <i id="page-ready" hidden></i>
+<script>__hubShow()</script>
 </body>
 </html>
