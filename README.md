@@ -1,4 +1,4 @@
-# Web tự học
+# Tài liệu học tập
 
 Một web cho 11 học phần: https://lmolmao85-oss.github.io/giai-tich-1-mi1111-2-tuan/
 

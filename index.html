@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Môn học">
+<meta name="apple-mobile-web-app-title" content="Tài liệu học tập">
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<title>Môn học</title>
+<title>Tài liệu học tập</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <meta name="description" content="Tự học 11 học phần: Toán, Vật lí, Tin học và chuyên ngành Điều khiển – Tự động hoá.">
@@ -29,7 +29,7 @@ main{max-width:920px;margin:0 auto;padding:calc(40px + env(safe-area-inset-top))
 button,input{font:inherit;color:inherit;border:0;background:none;padding:0}button{cursor:pointer;-webkit-user-select:none;user-select:none}
 button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
-#gear{min-height:44px;padding:0 4px;color:var(--acc)}
+#gear{white-space:nowrap;flex:none;min-height:44px;padding:0 4px;color:var(--acc)}
 #q{width:100%;height:46px;border-radius:14px;background:var(--fill);padding:0 16px;margin-bottom:16px;-webkit-appearance:none;appearance:none}#q::placeholder{color:var(--tx2);opacity:1}
 .l{margin:0;padding:0;list-style:none;background:var(--card);border-radius:22px;overflow:hidden}
 .l a,.l button{display:flex;gap:12px;align-items:center;width:100%;min-height:52px;padding:10px 16px;text-align:left;position:relative}.l a:active,.l button:active{background:var(--fill)}
@@ -106,7 +106,7 @@ addEventListener('pageshow',function(e){if(e.persisted)reset()});
 </head>
 <body>
 <main>
-<header class="hub-item"><h1>Môn học</h1><button id="gear" type="button">Cài đặt</button></header>
+<header class="hub-item"><h1>Tài liệu học tập</h1><button id="gear" type="button">Cài đặt</button></header>
 <input id="q" class="hub-item" type="search" placeholder="Tìm bài học trong mọi môn" aria-label="Tìm bài học trong mọi môn" autocomplete="off" enterkeyhint="search">
 <div id="found" hidden></div>
 <div id="home">
@@ -266,11 +266,11 @@ addEventListener('pageshow',function(e){if(e.persisted)reset()});
     $('app-msg').textContent = app ? 'Bạn đang dùng bản đã cài.' : note ? note : ask ? 'Trang sẽ có biểu tượng riêng ở màn hình chính.'
       : /; wv\)|FBA[NV]|Zalo|Instagram|Line\//.test(UA) ? 'Bạn đang mở trong một ứng dụng khác nên không cài được. Hãy mở link này bằng Chrome.'
       : /iPhone|iPad/.test(UA) ? 'Trong Safari, bấm Chia sẻ rồi chọn Thêm vào MH chính.'
-      : /Android/.test(UA) ? 'Chrome chưa cho cài. Hãy tắt chế độ ẩn danh, dùng trang này khoảng nửa phút rồi xem lại. Cũng có thể bấm ⋮ của Chrome, chọn Thêm vào màn hình chính, rồi Cài đặt. Nếu đã cài rồi, hãy mở từ biểu tượng Môn học.'
+      : /Android/.test(UA) ? 'Chrome chưa cho cài. Hãy tắt chế độ ẩn danh, dùng trang này khoảng nửa phút rồi xem lại. Cũng có thể bấm ⋮ của Chrome, chọn Thêm vào màn hình chính, rồi Cài đặt. Nếu đã cài rồi, hãy mở từ biểu tượng Tài liệu học tập.'
       : 'Trình duyệt chưa cho cài. Chrome và Edge thường có biểu tượng cài ở thanh địa chỉ.';
   }
   addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); ask = e; note = ''; appUI(); });
-  addEventListener('appinstalled', function () { ask = null; note = 'Đã cài. Mở từ biểu tượng Môn học ở màn hình chính.'; appUI(); });
+  addEventListener('appinstalled', function () { ask = null; note = 'Đã cài. Mở từ biểu tượng Tài liệu học tập ở màn hình chính.'; appUI(); });
   document.addEventListener('click', function (e) {
     if (!ask || !e.target.closest('.inst')) return;
     var a = ask; ask = null; a.prompt();

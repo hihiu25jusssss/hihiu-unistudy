@@ -1,8 +1,8 @@
 {
  "id": "./",
- "name": "Môn học",
+ "name": "Tài liệu học tập",
  "description": "Tự học Toán, Vật lí, Tin học và chuyên ngành Điều khiển – Tự động hoá",
- "short_name": "Môn học",
+ "short_name": "Tài liệu học tập",
  "lang": "vi",
  "start_url": "./",
  "scope": "./",
@@ -37,7 +37,7 @@
  ],
  "screenshots": [
   {
-   "src": "assets/anh-menu.png",
+   "src": "assets/anh-menu-2.png",
    "sizes": "780x1688",
    "type": "image/png",
    "form_factor": "narrow",
