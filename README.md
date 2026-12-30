@@ -1,6 +1,13 @@
 # Web tự học
 
-Hai web tách riêng, mỗi học phần là một file HTML:
+Một web cho 11 học phần: https://lmolmao85-oss.github.io/giai-tich-1-mi1111-2-tuan/
 
-- Toán, Vật lí và Tin học đại cương: https://lmolmao85-oss.github.io/giai-tich-1-mi1111-2-tuan/
-- Chuyên ngành (`chuyen-nganh/`): https://lmolmao85-oss.github.io/giai-tich-1-mi1111-2-tuan/chuyen-nganh/
+- `index.html`: menu chung, tìm bài, thẻ cần ôn, sao lưu tiến độ.
+- Mỗi học phần là một file HTML ở thư mục gốc.
+- `assets/`: MathJax, KaTeX, phông chữ, ảnh dùng chung, và `tim.json` (danh sách bài cho ô tìm kiếm).
+- `sw.js`: lưu trang vào máy để mở nhanh và học khi không có mạng. Sau khi cập nhật một file, máy đã từng mở web sẽ nhận bản mới ở lần mở kế tiếp.
+- `chuyen-nganh/`: chỉ còn trang chuyển hướng cho link cũ.
+
+Khi thêm môn: thêm một dòng vào danh sách `G` trong `index.html` và một mục trong `assets/tim.json`.
+
+Thư viện kèm theo giữ nguyên giấy phép: MathJax (Apache 2.0), KaTeX (MIT), JetBrains Mono (OFL).

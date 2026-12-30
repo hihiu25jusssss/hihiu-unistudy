@@ -5,13 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <title>Giải tích 1 (MI1111) — Trọn bộ Website Tự Học (1 File HTML duy nhất)</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
   <meta name="description" content="Trọn bộ website tự học Giải tích 1 (MI1111, ĐH Bách khoa Hà Nội) gộp trong 1 file HTML duy nhất: 17 bài học, đủ 111 bài BTTK, 13 hình minh họa tương tác và 6 đề thi thử.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <!-- Phông không chặn hiển thị: trên màn hình chỉ dùng JetBrains Mono, Inter chỉ dùng khi in -->
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print">
+  <link href="assets/fonts/jetbrains-mono.css" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a6192e'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-size='13' font-weight='800' fill='white'%3EGT1%3C/text%3E%3C/svg%3E">
   <script>
     window.MathJax = {
@@ -28,7 +25,16 @@
       }
     };
   </script>
-  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+  <link rel="preload" as="script" href="assets/mathjax/tex-mml-chtml.js">
+  <script>
+    /* Hiện chữ trước, nạp thư viện công thức ngay sau lần vẽ đầu tiên */
+    addEventListener('DOMContentLoaded', function () {
+      function add(src, bad) { var s = document.createElement('script'); s.src = src; s.onerror = bad; document.head.appendChild(s); }
+      requestAnimationFrame(function () { setTimeout(function () {
+        add('assets/mathjax/tex-mml-chtml.js', function () { add('https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js'); });
+      }, 0); });
+    });
+  </script>
   <style>
 /* ==========================================================================
    MI1111 Giải tích 1 (ĐH Bách khoa Hà Nội) — Shared Stylesheet
@@ -15245,6 +15251,8 @@ window.IOSNav = function (cfg) {
       return p;
     }
     function all() { pending.forEach((el) => { if (!el.isConnected) pending.delete(el); }); if (ready() && pending.size) run(Array.from(pending)); }
+    /* mở phần đang ẩn: dựng ngay công thức vừa hiện */
+    document.addEventListener("click", () => { if (pending.size) requestAnimationFrame(near); });
     window.addEventListener("beforeprint", all);
     return { add, near, all, left: () => pending.size };
   })();
@@ -16067,5 +16075,6 @@ window.IOSNav = function (cfg) {
 /*<SKIN*/</script>
 <i id="page-ready" hidden></i>
 <script>__hubShow()</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})</script>
 </body>
 </html>

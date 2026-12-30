@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <title>MI1141 Đại số (HUST) — Trọn bộ 14 bài + Công thức + 3 Đề thi thử (All-in-One)</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="stylesheet" href="assets/katex/katex.min.css">
   <style>
 /* ==========================================================================
    MI1141 Đại số (HUST) — Shared Stylesheet
@@ -27852,8 +27853,8 @@ addEventListener('pageshow',function(e){if(e.persisted)reset()});
     </nav>
   </template>
 
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="assets/katex/katex.min.js" onerror="var s=document.createElement('script');s.async=false;s.src='https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js';document.head.appendChild(s)"></script>
+  <script defer src="assets/katex/auto-render.min.js" onerror="var s=document.createElement('script');s.async=false;s.src='https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js';document.head.appendChild(s)"></script>
   <script>
 window.FCARD_DATA=[{"id": "01-f1", "l": "01", "k": "c", "q": "Viết $A\\to B$ không dùng mũi tên?", "a": "$\\overline A\\vee B$", "w": "Kéo theo chỉ sai khi $A$ đúng mà $B$ sai."}, {"id": "01-f2", "l": "01", "k": "c", "q": "Phủ định của $A\\to B$?", "a": "$A\\wedge\\overline B$", "w": "Đúng trường hợp duy nhất làm kéo theo sai."}, {"id": "01-f3", "l": "01", "k": "c", "q": "Phản đảo của $A\\to B$?", "a": "$\\overline B\\to\\overline A$, tương đương với $A\\to B$", "w": "Cả hai đều chỉ sai khi $A$ đúng, $B$ sai."}, {"id": "01-f4", "l": "01", "k": "c", "q": "De Morgan: $\\overline{A\\vee B}$ và $\\overline{A\\wedge B}$?", "a": "$\\overline A\\wedge\\overline B$ và $\\overline A\\vee\\overline B$", "w": "“Không có cái nào” và “có ít nhất một cái không”."}, {"id": "01-f5", "l": "01", "k": "c", "q": "Phủ định của $\\forall x,\\ P(x)$?", "a": "$\\exists x,\\ \\overline{P(x)}$", "w": "Chỉ cần một phản ví dụ."}, {"id": "01-f6", "l": "01", "k": "n", "q": "Chứng minh hai mệnh đề tương đương: hai cách?", "a": "Lập bảng chân trị, hoặc biến đổi bằng các luật logic", "w": "Ít biến thì bảng nhanh, nhiều biến thì biến đổi."}, {"id": "01-f7", "l": "01", "k": "b", "q": "Mệnh đề $0\\to1$ có giá trị 0. Đúng hay sai?", "a": "Sai, bằng 1.", "w": "Giả thiết sai thì kéo theo luôn đúng."}, {"id": "02-f1", "l": "02", "k": "n", "q": "Chứng minh hai tập $A=B$?", "a": "Chứng minh $A\\subset B$ và $B\\subset A$", "w": "Lấy phần tử bất kỳ của tập này, chỉ ra nó thuộc tập kia."}, {"id": "02-f2", "l": "02", "k": "c", "q": "Viết $A\\setminus B$ theo phép giao?", "a": "$A\\cap\\overline B$", "w": "Thuộc $A$ và không thuộc $B$. Dùng khi biến đổi biểu thức tập hợp."}, {"id": "02-f3", "l": "02", "k": "n", "q": "Kiểm tra đơn ánh, toàn ánh bằng phương trình $f(x)=y$?", "a": "Mọi $y\\in Y$: có $\\le1$ nghiệm là đơn ánh, $\\ge1$ nghiệm là toàn ánh", "w": "Chỉ tính nghiệm nằm trong tập nguồn $X$."}, {"id": "02-f4", "l": "02", "k": "c", "q": "$(g\\circ f)(x)$ và $(g\\circ f)^{-1}$ (với $f,g$ song ánh)?", "a": "$g(f(x))$ và $f^{-1}\\circ g^{-1}$", "w": "Mặc áo rồi mới khoác áo ngoài; cởi ra thì ngược lại."}, {"id": "02-f5", "l": "02", "k": "c", "q": "$f(A\\cap B)$ so với $f(A)\\cap f(B)$?", "a": "$f(A\\cap B)\\subset f(A)\\cap f(B)$", "w": "Hai điểm khác nhau có thể cùng ảnh. Bằng nhau khi $f$ đơn ánh."}, {"id": "02-f6", "l": "02", "k": "n", "q": "Tìm $f([a;b])$ với $f$ là parabol?", "a": "Xét hai đầu mút và cả đỉnh nếu đỉnh nằm trong đoạn", "w": "GTLN hoặc GTNN có thể ở đỉnh."}, {"id": "02-f7", "l": "02", "k": "b", "q": "$f^{-1}(A\\cap B)=f^{-1}(A)\\cap f^{-1}(B)$ với mọi ánh xạ $f$. Đúng hay sai?", "a": "Đúng.", "w": "$f(x)\\in A\\cap B$ nghĩa là $f(x)$ thuộc cả $A$ và $B$. Nghịch ảnh giữ nguyên mọi phép toán."}, {"id": "03-f1", "l": "03", "k": "c", "q": "$\\dfrac1z$ theo $\\overline z$?", "a": "$\\dfrac{\\overline z}{|z|^2}$", "w": "Vì $z\\overline z=|z|^2$."}, {"id": "03-f2", "l": "03", "k": "c", "q": "Công thức Moivre?", "a": "$[r(\\cos\\varphi+i\\sin\\varphi)]^n$ $=r^n(\\cos n\\varphi+i\\sin n\\varphi)$", "w": "Nhân số phức: môđun nhân nhau, góc cộng nhau."}, {"id": "03-f3", "l": "03", "k": "c", "q": "Các căn bậc $n$ của $z=r(\\cos\\varphi+i\\sin\\varphi)$, $z\\ne0$?", "a": "Môđun $\\sqrt[n]r$, góc $\\dfrac{\\varphi+2k\\pi}n$, $k=0,\\dots,n-1$", "w": "$n$ điểm cách đều trên một đường tròn."}, {"id": "03-f4", "l": "03", "k": "n", "q": "Tính $(a+bi)^{n}$ với $n$ lớn?", "a": "Đổi sang dạng lượng giác rồi dùng Moivre", "w": "Khai triển nhị thức quá dài."}, {"id": "03-f5", "l": "03", "k": "n", "q": "Giải $z^n=k\\overline z$ ($n\\ge2$, $k&gt;0$): cẩn thận điều gì?", "a": "Xét riêng $z=0$, sau đó lấy môđun hai vế để tìm $|z|$", "w": "Chia cho $|z|$ thì mất nghiệm 0."}, {"id": "03-f6", "l": "03", "k": "n", "q": "Kiểm tra $(G,*)$ là nhóm: những gì?", "a": "Đóng kín, kết hợp, có phần tử trung hòa, mỗi phần tử có đối xứng", "w": "Trung hòa và đối xứng phải kiểm tra cả hai phía."}, {"id": "03-f7", "l": "03", "k": "b", "q": "$-3(\\cos\\varphi+i\\sin\\varphi)$ là dạng lượng giác. Đúng hay sai?", "a": "Sai, viết lại thành $3(\\cos(\\varphi+\\pi)+i\\sin(\\varphi+\\pi))$.", "w": "Môđun phải dương. Nhân $-1$ là quay thêm $\\pi$."}, {"id": "04-f1", "l": "04", "k": "c", "q": "Khi nào nhân được $AB$, và cỡ của kết quả?", "a": "$A_{m\\times p}B_{p\\times n}=C_{m\\times n}$", "w": "Số cột của $A$ bằng số hàng của $B$, vì mỗi ô là hàng nhân cột."}, {"id": "04-f2", "l": "04", "k": "c", "q": "$(AB)^t=$?", "a": "$B^tA^t$", "w": "Chuyển vị đổi vai trò hàng và cột nên thứ tự đảo lại."}, {"id": "04-f3", "l": "04", "k": "c", "q": "Cayley–Hamilton cho $A=\\begin{pmatrix}a&amp;b\\\\c&amp;d\\end{pmatrix}$?", "a": "$A^2-(a+d)A+(ad-bc)I=\\theta$", "w": "Hệ số là vết và định thức. Dùng để hạ bậc $A^n$."}, {"id": "04-f4", "l": "04", "k": "n", "q": "Tính $f(A)$ với $f(x)=3x^2-2x+5$?", "a": "$3A^2-2A+5I$", "w": "Số hạng tự do phải nhân với $I$, chỉ cộng vào đường chéo."}, {"id": "04-f5", "l": "04", "k": "n", "q": "Tính $A^n$ của ma trận nhỏ khi chưa học chéo hóa?", "a": "Tính $A^2,A^3$ tìm quy luật rồi quy nạp, hoặc tách $A=\\lambda I+N$ với $N^k=\\theta$", "w": "$\\lambda I$ giao hoán với mọi ma trận nên dùng được nhị thức Newton."}, {"id": "04-f6", "l": "04", "k": "b", "q": "$(A+B)^2=A^2+2AB+B^2$ luôn đúng. Đúng hay sai?", "a": "Sai, bằng $A^2+AB+BA+B^2$.", "w": "$AB$ và $BA$ thường khác nhau."}, {"id": "04-f7", "l": "04", "k": "b", "q": "$AB=\\theta$ thì $A=\\theta$ hoặc $B=\\theta$. Đúng hay sai?", "a": "Sai.", "w": "Ví dụ $\\begin{pmatrix}0&amp;1\\\\0&amp;0\\end{pmatrix}^2=\\theta$."}, {"id": "05-f1", "l": "05", "k": "c", "q": "$\\det(kA)$ với $A$ cấp $n$?", "a": "$k^n\\det A$", "w": "Mỗi hàng trong $n$ hàng đều được nhân $k$."}, {"id": "05-f2", "l": "05", "k": "c", "q": "$\\det(AB)$, $\\det(A^t)$?", "a": "$\\det A\\cdot\\det B$; $\\det A$", "w": "Hệ số phóng thể tích của hai phép liên tiếp nhân với nhau."}, {"id": "05-f3", "l": "05", "k": "c", "q": "Ba phép biến đổi hàng ảnh hưởng tới $\\det$ thế nào?", "a": "Đổi chỗ: đổi dấu. Nhân hàng với $k$: nhân $k$. Cộng bội của hàng khác: không đổi.", "w": "Dùng phép thứ ba nhiều nhất để tạo số 0."}, {"id": "05-f4", "l": "05", "k": "c", "q": "Định thức của ma trận tam giác?", "a": "Tích các phần tử trên đường chéo chính", "w": "Khai triển theo cột đầu, mỗi lần chỉ còn một số hạng."}, {"id": "05-f5", "l": "05", "k": "c", "q": "Phần bù đại số $A_{ij}$?", "a": "$(-1)^{i+j}\\det M_{ij}$", "w": "$M_{ij}$ là ma trận bỏ hàng $i$, cột $j$."}, {"id": "05-f6", "l": "05", "k": "n", "q": "Mỗi hàng đều có cùng tổng: tính $\\det$ thế nào?", "a": "Cộng mọi cột vào cột 1, rút nhân tử chung, rồi trừ các hàng", "w": "Cột 1 thành toàn số giống nhau nên dễ tạo số 0."}, {"id": "05-f7", "l": "05", "k": "b", "q": "Quy tắc Sarrus dùng được cho cấp 4. Đúng hay sai?", "a": "Sai, chỉ cấp 3.", "w": "Cấp 4 có 24 số hạng, đường chéo kiểu Sarrus chỉ cho 8."}, {"id": "06-f1", "l": "06", "k": "c", "q": "$A$ vuông cấp $n$ khả nghịch khi nào?", "a": "$\\det A\\ne0\\iff r(A)=n$", "w": "Không làm bẹp không gian thì mới đi ngược lại được."}, {"id": "06-f2", "l": "06", "k": "c", "q": "Nghịch đảo của $\\begin{pmatrix}a&amp;b\\\\c&amp;d\\end{pmatrix}$?", "a": "$\\dfrac1{ad-bc}\\begin{pmatrix}d&amp;-b\\\\-c&amp;a\\end{pmatrix}$", "w": "Đổi chỗ đường chéo chính, đổi dấu đường chéo phụ, chia định thức."}, {"id": "06-f3", "l": "06", "k": "c", "q": "$(AB)^{-1}$ và $\\det(A^{-1})$?", "a": "$B^{-1}A^{-1}$ và $\\dfrac1{\\det A}$", "w": "Gỡ ngược thứ tự. Tích hai định thức phải bằng 1."}, {"id": "06-f4", "l": "06", "k": "n", "q": "Giải $XA=B$ với $A$ khả nghịch?", "a": "$X=BA^{-1}$", "w": "$A$ đứng bên phải nên nhân nghịch đảo vào bên phải."}, {"id": "06-f5", "l": "06", "k": "n", "q": "Tìm $A^{-1}$ bằng Gauss–Jordan?", "a": "$[A\\mid I]\\to[I\\mid A^{-1}]$, chỉ biến đổi hàng", "w": "Biến đổi hàng là nhân bên trái với cùng một ma trận, và ma trận đó là $A^{-1}$."}, {"id": "06-f6", "l": "06", "k": "n", "q": "Tính hạng của ma trận?", "a": "Đưa về bậc thang, đếm hàng khác không", "w": "Biến đổi sơ cấp không làm đổi hạng."}, {"id": "06-f7", "l": "06", "k": "b", "q": "$A^{-1}=\\dfrac1{\\det A}C$ với $C=[A_{ij}]$. Đúng hay sai?", "a": "Sai, phải là $C^t$.", "w": "Quên chuyển vị là lỗi hay gặp nhất."}, {"id": "07-f1", "l": "07", "k": "c", "q": "Kronecker–Capelli: hệ $AX=B$ có nghiệm khi nào?", "a": "$r(\\overline A)=r(A)$", "w": "Nếu khác nhau sẽ có hàng $0=c$ với $c\\ne0$."}, {"id": "07-f2", "l": "07", "k": "c", "q": "Hệ có nghiệm, $n$ ẩn, $r(A)=r$: số nghiệm?", "a": "$r=n$: duy nhất. $r&lt;n$: vô số, có $n-r$ tham số", "w": "Mỗi trụ xác định một ẩn, còn lại là tự do."}, {"id": "07-f3", "l": "07", "k": "c", "q": "Công thức Cramer?", "a": "$x_j=\\dfrac{\\det A_j}{\\det A}$ khi $\\det A\\ne0$", "w": "$A_j$ là $A$ với cột $j$ thay bằng $B$."}, {"id": "07-f4", "l": "07", "k": "c", "q": "Hệ thuần nhất vuông $AX=\\theta$ có nghiệm khác $\\theta$ khi nào?", "a": "$\\det A=0$", "w": "$\\det A\\ne0$ thì nghiệm duy nhất, chính là $\\theta$."}, {"id": "07-f5", "l": "07", "k": "n", "q": "Biện luận hệ vuông theo $m$?", "a": "Tính $\\det A$; $\\det A\\ne0$ thì nghiệm duy nhất; các $m$ còn lại thay vào $\\overline A$ rồi xét hạng", "w": "Chỉ còn vài giá trị $m$ cụ thể phải xét."}, {"id": "07-f6", "l": "07", "k": "n", "q": "Chọn ẩn tự do thế nào?", "a": "Ẩn ở cột không có phần tử trụ", "w": "Không phải lúc nào cũng là ẩn cuối."}, {"id": "07-f7", "l": "07", "k": "b", "q": "$\\det A=0$ thì hệ $AX=B$ vô nghiệm. Đúng hay sai?", "a": "Sai, có thể vô nghiệm hoặc vô số nghiệm.", "w": "Phải so sánh $r(A)$ với $r(\\overline A)$."}, {"id": "08-f1", "l": "08", "k": "n", "q": "Chứng minh $W$ là không gian con của $V$?", "a": "$W\\ne\\emptyset$, và $\\alpha u+\\beta v\\in W$ với mọi $u,v\\in W$", "w": "Đóng kín thì các tiên đề còn lại được thừa hưởng từ $V$."}, {"id": "08-f2", "l": "08", "k": "n", "q": "Bác bỏ nhanh $W$ là không gian con?", "a": "Kiểm tra $\\theta\\notin W$, hoặc đưa một phản ví dụ cụ thể", "w": "Mọi không gian con đều chứa $\\theta$."}, {"id": "08-f3", "l": "08", "k": "c", "q": "$V=V_1\\oplus V_2$ khi nào?", "a": "$V_1+V_2=V$ và $V_1\\cap V_2=\\{\\theta\\}$", "w": "Khi đó mỗi vectơ tách được theo đúng một cách."}, {"id": "08-f4", "l": "08", "k": "c", "q": "Tập nghiệm của $AX=\\theta$ là gì?", "a": "Không gian con của $\\mathbb R^n$", "w": "Tổng hai nghiệm và bội của nghiệm vẫn là nghiệm."}, {"id": "08-f5", "l": "08", "k": "b", "q": "Tập nghiệm của $AX=B$ với $B\\ne\\theta$ là không gian con. Đúng hay sai?", "a": "Sai.", "w": "Không chứa $\\theta$."}, {"id": "08-f6", "l": "08", "k": "b", "q": "Hợp của hai không gian con luôn là không gian con. Đúng hay sai?", "a": "Sai.", "w": "Hai trục tọa độ: $(1;0)+(0;1)$ không nằm trên trục nào."}, {"id": "08-f7", "l": "08", "k": "b", "q": "Tập các đa thức bậc đúng bằng $n$ ($n\\ge1$) là không gian vectơ. Đúng hay sai?", "a": "Sai.", "w": "Không chứa đa thức 0. $P_n[x]$ là các đa thức bậc $\\le n$."}, {"id": "09-f1", "l": "09", "k": "n", "q": "Kiểm tra $k$ vectơ độc lập tuyến tính?", "a": "Lập ma trận tọa độ, độc lập khi hạng bằng $k$", "w": "Không vectơ nào thừa."}, {"id": "09-f2", "l": "09", "k": "c", "q": "$\\dim\\mathbb R^n$, $\\dim P_n[x]$, $\\dim M_{m\\times n}$?", "a": "$n$; $n+1$; $mn$", "w": "$P_n[x]$ có cơ sở $1,x,\\dots,x^n$, tính cả hằng số."}, {"id": "09-f3", "l": "09", "k": "c", "q": "Số chiều của không gian nghiệm $AX=\\theta$ ($n$ ẩn)?", "a": "$n-r(A)$", "w": "Bằng số ẩn tự do."}, {"id": "09-f4", "l": "09", "k": "c", "q": "Công thức $\\dim(U+V)$?", "a": "$\\dim U+\\dim V-\\dim(U\\cap V)$", "w": "Phần chung bị đếm hai lần, giống $|A\\cup B|$."}, {"id": "09-f5", "l": "09", "k": "c", "q": "Đổi tọa độ: $[v]_{B_1}$ theo $[v]_{B_2}$?", "a": "$[v]_{B_1}=C_{B_1\\to B_2}[v]_{B_2}$", "w": "Các cột của $C_{B_1\\to B_2}$ là tọa độ của cơ sở mới $B_2$ theo $B_1$."}, {"id": "09-f6", "l": "09", "k": "n", "q": "Tìm cơ sở của $\\text{span}(S)$?", "a": "Xếp tọa độ thành hàng, đưa về bậc thang, lấy các hàng khác không", "w": "Biến đổi hàng không làm đổi không gian sinh bởi các hàng."}, {"id": "09-f7", "l": "09", "k": "b", "q": "5 vectơ trong $\\mathbb R^4$ có thể độc lập tuyến tính. Đúng hay sai?", "a": "Sai.", "w": "Nhiều vectơ hơn số chiều thì chắc chắn phụ thuộc."}, {"id": "10-f1", "l": "10", "k": "c", "q": "Công thức số chiều của $\\text{Ker}f$ và $\\text{Im}f$, với $f:V\\to W$?", "a": "$\\dim\\text{Ker}f+\\dim\\text{Im}f=\\dim V$", "w": "Số chiều bị mất cộng số chiều còn lại bằng số chiều ban đầu."}, {"id": "10-f2", "l": "10", "k": "c", "q": "Cột $j$ của ma trận $f$ theo cặp cơ sở $B,B'$?", "a": "$[f(u_j)]_{B'}$", "w": "Nhờ vậy $[f(v)]_{B'}=A[v]_B$."}, {"id": "10-f3", "l": "10", "k": "c", "q": "$f$ đơn ánh khi nào?", "a": "$\\text{Ker}f=\\{\\theta\\}$", "w": "$f(u)=f(v)$ nghĩa là $u-v\\in\\text{Ker}f$."}, {"id": "10-f4", "l": "10", "k": "c", "q": "Ma trận toán tử khi đổi cơ sở?", "a": "$[f]_{B_2}=P^{-1}[f]_{B_1}P$, $P=C_{B_1\\to B_2}$", "w": "Đổi sang cơ sở cũ, áp dụng $f$, rồi đổi trở lại."}, {"id": "10-f5", "l": "10", "k": "n", "q": "Tìm cơ sở của $\\text{Im}f$?", "a": "Lấy các cột của $A$ ở vị trí có trụ", "w": "$\\text{Im}f$ sinh bởi ảnh của các vectơ cơ sở, tức các cột. Nhớ đổi từ tọa độ về vectơ của $W$."}, {"id": "10-f6", "l": "10", "k": "n", "q": "Biết ảnh của một cơ sở, tìm $f(v)$?", "a": "Biểu diễn $v$ theo cơ sở đó rồi dùng tuyến tính", "w": "Ánh xạ tuyến tính xác định duy nhất từ ảnh của cơ sở."}, {"id": "10-f7", "l": "10", "k": "b", "q": "$f(x;y)=(x+1;y)$ là tuyến tính. Đúng hay sai?", "a": "Sai.", "w": "$f(\\theta)\\ne\\theta$."}, {"id": "11-f1", "l": "11", "k": "c", "q": "Phương trình đặc trưng của $A$?", "a": "$\\det(A-\\lambda I)=0$", "w": "$(A-\\lambda I)X=0$ phải có nghiệm khác 0."}, {"id": "11-f2", "l": "11", "k": "c", "q": "Tổng và tích các trị riêng (tính cả bội)?", "a": "$\\text{tr}A$ và $\\det A$", "w": "Dùng để kiểm tra nhanh kết quả."}, {"id": "11-f3", "l": "11", "k": "n", "q": "$A$ cấp $n$ chéo hóa được khi nào?", "a": "Khi có đủ $n$ vectơ riêng độc lập tuyến tính", "w": "Chúng làm thành cơ sở, trong đó $A$ chỉ co giãn."}, {"id": "11-f4", "l": "11", "k": "c", "q": "Tính $A^n$ khi $A=PDP^{-1}$?", "a": "$PD^nP^{-1}$", "w": "Các cặp $P^{-1}P$ ở giữa triệt tiêu."}, {"id": "11-f5", "l": "11", "k": "c", "q": "Trị riêng của $A^{-1}$ và $p(A)$ khi $AX=\\lambda X$?", "a": "$\\dfrac1\\lambda$ (khi $A$ khả nghịch) và $p(\\lambda)$", "w": "Vectơ riêng giữ nguyên, chỉ hệ số co giãn thay đổi."}, {"id": "11-f6", "l": "11", "k": "n", "q": "Xếp $P$ và $D$ thế nào cho khớp?", "a": "Cột $j$ của $P$ là vectơ riêng ứng với phần tử thứ $j$ trên đường chéo của $D$", "w": "Vì $AP=PD$ xét theo từng cột."}, {"id": "11-f7", "l": "11", "k": "b", "q": "Có trị riêng bội thì không chéo hóa được. Đúng hay sai?", "a": "Sai.", "w": "$I$ có trị riêng bội mà đã là ma trận chéo. Phải so sánh số chiều không gian riêng với bội."}, {"id": "12-f1", "l": "12", "k": "n", "q": "Lập ma trận của dạng toàn phương?", "a": "$a_{ii}$ là hệ số $x_i^2$; $a_{ij}=a_{ji}$ là nửa hệ số $x_ix_j$", "w": "$x_ix_j$ xuất hiện hai lần: $a_{ij}$ và $a_{ji}$."}, {"id": "12-f2", "l": "12", "k": "c", "q": "Sylvester: xác định dương khi nào?", "a": "Mọi định thức con chính góc trên trái $\\Delta_k&gt;0$", "w": "$\\Delta_k$ là các góc trên bên trái cỡ $1,2,\\dots,n$."}, {"id": "12-f3", "l": "12", "k": "c", "q": "Sylvester: xác định âm khi nào?", "a": "$\\Delta_1&lt;0,\\ \\Delta_2&gt;0,\\ \\Delta_3&lt;0,\\dots$", "w": "$-A$ xác định dương, mà $\\det(-A_k)=(-1)^k\\Delta_k$."}, {"id": "12-f4", "l": "12", "k": "c", "q": "Đổi cơ sở $X=CY$: ma trận dạng toàn phương thành gì?", "a": "$C^TAC$", "w": "$X^TAX=(CY)^TA(CY)$. Khác với toán tử, ở đây không có $C^{-1}$."}, {"id": "12-f5", "l": "12", "k": "n", "q": "Lagrange khi không có số hạng bình phương nào?", "a": "Đặt $x_1=y_1+y_2$, $x_2=y_1-y_2$ (nếu có $x_1x_2$)", "w": "$x_1x_2=y_1^2-y_2^2$, tạo ra bình phương."}, {"id": "12-f6", "l": "12", "k": "c", "q": "Định luật quán tính nói gì?", "a": "Số hệ số dương, âm, bằng 0 không phụ thuộc cách đưa về chính tắc", "w": "Đổi biến khả nghịch chỉ làm co giãn, không đổi dấu."}, {"id": "12-f7", "l": "12", "k": "b", "q": "$\\phi=x_1^2+4x_1x_2+x_2^2$ có $a_{12}=4$. Đúng hay sai?", "a": "Sai, $a_{12}=2$.", "w": "Phải chia đôi hệ số chéo."}, {"id": "13-f1", "l": "13", "k": "c", "q": "Độ dài và góc trong không gian Euclid?", "a": "$\\|u\\|=\\sqrt{\\langle u,u\\rangle}$, $\\cos\\alpha=\\dfrac{\\langle u,v\\rangle}{\\|u\\|\\|v\\|}$", "w": "Giống hình học phẳng, chỉ thay tích vô hướng."}, {"id": "13-f2", "l": "13", "k": "c", "q": "Gram–Schmidt: $e_2$ từ $u_1,u_2$ ($e_1=u_1$)?", "a": "$e_2=u_2-\\dfrac{\\langle u_2,e_1\\rangle}{\\langle e_1,e_1\\rangle}e_1$", "w": "Bỏ khỏi $u_2$ phần bóng của nó trên $e_1$."}, {"id": "13-f3", "l": "13", "k": "c", "q": "Hình chiếu của $v$ lên $U$ có cơ sở trực chuẩn $q_1,\\dots,q_k$?", "a": "$\\sum\\limits_{i=1}^k\\langle v,q_i\\rangle q_i$", "w": "Cộng bóng của $v$ trên từng hướng."}, {"id": "13-f4", "l": "13", "k": "n", "q": "$U$ là phần bù trực giao của một vectơ $u$: tính hình chiếu nhanh?", "a": "$v-\\dfrac{\\langle v,u\\rangle}{\\|u\\|^2}u$", "w": "Chỉ cần bỏ phần dọc theo $u$."}, {"id": "13-f5", "l": "13", "k": "n", "q": "Chéo hóa trực giao ma trận đối xứng: cần thêm gì so với chéo hóa thường?", "a": "Trực chuẩn hóa vectơ riêng; trị riêng bội thì Gram–Schmidt trong không gian riêng", "w": "Vectơ riêng ứng với trị riêng khác nhau đã tự vuông góc."}, {"id": "13-f6", "l": "13", "k": "c", "q": "GTLN, GTNN của $X^TAX$ trên $\\|X\\|=R$ ($A$ đối xứng)?", "a": "$\\lambda_{\\max}R^2$ và $\\lambda_{\\min}R^2$", "w": "Trong cơ sở trực chuẩn riêng, dạng là $\\sum\\lambda_iy_i^2$ với $\\sum y_i^2=R^2$."}, {"id": "13-f7", "l": "13", "k": "b", "q": "$X^TAY$ là tích vô hướng khi mọi $\\Delta_k&gt;0$. Đúng hay sai?", "a": "Sai, còn thiếu $A$ đối xứng.", "w": "Tích vô hướng phải có $\\langle u,v\\rangle=\\langle v,u\\rangle$."}, {"id": "14-f1", "l": "14", "k": "n", "q": "Nhận dạng đường, mặt bậc hai: hai bước chính?", "a": "Quay bằng chéo hóa trực giao, rồi tịnh tiến bằng cách gom bình phương", "w": "Quay để mất số hạng chéo, tịnh tiến để mất số hạng bậc nhất."}, {"id": "14-f2", "l": "14", "k": "c", "q": "Đường bậc hai với $\\det A&gt;0$, $&lt;0$, $=0$ thuộc loại nào?", "a": "Elip; hypebol; parabol (kể cả trường hợp suy biến)", "w": "$\\det A=\\lambda_1\\lambda_2$: cùng dấu, trái dấu, hoặc có một số bằng 0."}, {"id": "14-f3", "l": "14", "k": "c", "q": "$\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}-\\dfrac{z^2}{c^2}=1$ là mặt gì?", "a": "Hypeboloid một tầng", "w": "Cắt bởi $z=h$ luôn được elip, nên mặt liền một khối."}, {"id": "14-f4", "l": "14", "k": "c", "q": "$\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}-\\dfrac{z^2}{c^2}=-1$ là mặt gì?", "a": "Hypeboloid hai tầng", "w": "Với $|z|&lt;c$ không có điểm nào, nên mặt tách làm hai."}, {"id": "14-f5", "l": "14", "k": "c", "q": "$z=\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}$ và $z=\\dfrac{x^2}{a^2}-\\dfrac{y^2}{b^2}$?", "a": "Paraboloid eliptic và paraboloid hypebolic", "w": "Cái bát và cái yên ngựa."}, {"id": "14-f6", "l": "14", "k": "n", "q": "Thay $X=CY$ xong hay quên gì?", "a": "Thay cả vào phần bậc nhất $a^TX$", "w": "Quên thì tâm và hằng số sai, có thể sai cả loại mặt."}, {"id": "14-f7", "l": "14", "k": "b", "q": "Dùng đổi biến Lagrange để tìm bán trục của elip. Đúng hay sai?", "a": "Sai, phải dùng phép quay trực giao.", "w": "Lagrange làm méo khoảng cách. Phép trực giao thì giữ nguyên."}];
 /* ===== Flashcard ===== */
@@ -28655,25 +28656,52 @@ window.IOSNav = function (cfg) {
   }
 
   // ---------- KaTeX Auto-Render (active page only) ----------
-  function renderMath(root) {
-    var target = root || document.getElementById('app-view') || document.body;
-    if (typeof window.renderMathInElement === 'function' && target) {
-      try {
-        window.renderMathInElement(target, {
-          delimiters: [
-            { left: '$$', right: '$$', display: true },
-            { left: '\\[', right: '\\]', display: true },
-            { left: '$', right: '$', display: false },
-            { left: '\\(', right: '\\)', display: false }
-          ],
-          throwOnError: false,
-          strict: false
-        });
-      } catch (e) {
-        console.error('KaTeX render error:', e);
-      }
+  // Phần đang nhìn thấy dựng ngay, phần còn lại dựng dần lúc máy rảnh. now = dựng hết một lượt.
+  var mathQ = [], mathT = 0, MATH_OPT = {
+    delimiters: [
+      { left: '$$', right: '$$', display: true },
+      { left: '\\[', right: '\\]', display: true },
+      { left: '$', right: '$', display: false },
+      { left: '\\(', right: '\\)', display: false }
+    ],
+    throwOnError: false,
+    strict: false
+  };
+  function mathOne(el) { try { window.renderMathInElement(el, MATH_OPT); } catch (e) { console.error('KaTeX render error:', e); } }
+  function mathStep() {
+    mathT = 0;
+    var t = performance.now();
+    while (mathQ.length && performance.now() - t < 9) { var el = mathQ.shift(); if (el.isConnected) mathOne(el); }
+    mathNext();
+  }
+  function mathNext() { if (mathT || !mathQ.length) return; mathT = 1; if (window.requestIdleCallback) requestIdleCallback(mathStep, { timeout: 200 }); else setTimeout(mathStep, 20); }
+  function mathNear() {
+    var vh = window.innerHeight * 1.2;
+    for (var n = 0; n < 6; n++) {
+      var on = mathQ.filter(function (el) { var r = el.getBoundingClientRect(); return (r.width || r.height) && r.bottom > -40 && r.top < vh; });
+      if (!on.length) break;
+      mathQ = mathQ.filter(function (el) { return on.indexOf(el) < 0; });
+      on.forEach(mathOne);
     }
   }
+  function renderMath(root, now) {
+    var target = root || document.getElementById('app-view') || document.body;
+    if (typeof window.renderMathInElement !== 'function' || !target) return;
+    if (now) return mathOne(target);
+    var found = new Set(), w = document.createTreeWalker(target, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+      if (n.nodeType === 3) return /\$|\\[(\[]/.test(n.data) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
+      return /^(SCRIPT|STYLE|TEXTAREA|PRE|CODE|OPTION|NOSCRIPT|TEMPLATE)$/.test(n.tagName) || n.classList.contains('katex') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_SKIP;
+    } });
+    while (w.nextNode()) found.add(w.currentNode.parentElement);
+    mathQ = mathQ.filter(function (el) { return el.isConnected && !found.has(el); });
+    found.forEach(function (el) {
+      for (var p = el.parentElement; p && target.contains(p); p = p.parentElement) if (found.has(p)) return;
+      mathQ.push(el);
+    });
+    mathNear(); mathNext();
+  }
+  document.addEventListener('click', function () { if (mathQ.length) requestAnimationFrame(mathNear); });
+  window.addEventListener('beforeprint', function () { mathQ.splice(0).forEach(mathOne); });
 
   // ---------- Route Parsing & Navigation ----------
   function fileToRoute(href) {
@@ -29054,15 +29082,16 @@ window.IOSNav = function (cfg) {
     if (startBtn) {
       startBtn.addEventListener('click', function () {
         if (intervalId) return;
+        /* tính theo giờ thật, máy ngủ hay tab chạy nền vẫn đúng */
+        var end = Date.now() + remaining * 1000;
         intervalId = registerInterval(window.setInterval(function () {
-          if (remaining > 0) {
-            remaining--;
-            renderTime();
-          } else {
+          var left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+          if (left !== remaining) { remaining = left; renderTime(); }
+          if (!remaining) {
             window.clearInterval(intervalId);
             intervalId = null;
           }
-        }, 1000));
+        }, 250));
       });
     }
     if (pauseBtn) {
@@ -29174,7 +29203,7 @@ window.IOSNav = function (cfg) {
     }
     else if (route === 'on-lai') { var fr = appView.querySelector('#review-root'), fd = document.createElement('div'); SPRINT.renderReview(fr); fr.querySelector('header').after(fd); window.FCARD.row(fd, true); }
     else SPRINT.lesson(appView, route, anchor);
-    renderMath(appView);
+    renderMath(appView, !!anchor); /* có chỗ cần nhảy tới thì dựng hết trước cho khỏi lệch */
 
     if (anchor) {
       window.setTimeout(function () {
@@ -29338,5 +29367,6 @@ window.IOSNav = function (cfg) {
 <script>window.__boot();</script>
 <i id="page-ready" hidden></i>
 <script>__hubShow()</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})</script>
 </body>
 </html>

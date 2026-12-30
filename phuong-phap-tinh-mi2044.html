@@ -4,27 +4,37 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <title>Phương pháp tính (MI2044)</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
   <meta name="description" content="Tự học Phương pháp tính (MI2044, MI2010): 15 bài học, 54 bài tập tham khảo có lời giải, 4 đề tự soạn.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="assets/fonts/jetbrains-mono.css" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a6192e'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-size='13' font-weight='800' fill='white'%3EPPT%3C/text%3E%3C/svg%3E">
   <script>
     window.MathJax = {
       tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
       options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'template'] },
       startup: {
+        typeset: false, /* trang tự dựng công thức theo từng đợt nhỏ, xem MATH bên dưới */
         pageReady: function () {
           return MathJax.startup.defaultPageReady().then(function () {
+            window.__mi2044MathReady = true;
             if (typeof window.__mi2044FlushMath === "function") window.__mi2044FlushMath();
           });
         }
       }
     };
   </script>
-  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <link rel="preload" as="script" href="assets/mathjax/tex-mml-chtml.js">
+  <script>
+    /* Hiện chữ trước, nạp thư viện công thức ngay sau lần vẽ đầu tiên */
+    addEventListener('DOMContentLoaded', function () {
+      function add(src, bad) { var s = document.createElement('script'); s.src = src; s.onerror = bad; document.head.appendChild(s); }
+      requestAnimationFrame(function () { setTimeout(function () {
+        add('assets/mathjax/tex-mml-chtml.js', function () { add('https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js'); });
+      }, 0); });
+    });
+  </script>
   <style>
 /* ==========================================================================
    MI2044 Phương pháp tính (ĐH Bách khoa Hà Nội) — Shared Stylesheet
@@ -2947,26 +2957,166 @@ window.IOSNav = function (cfg) {
     examBest: "mi2044_exam_best_v1"
   };
 
-  /* ---- Safe MathJax Typesetting Queue (prevents startup race condition) ---- */
-  window.__mi2044MathQueue = window.__mi2044MathQueue || [];
-  function safeTypeset(els) {
-    const list = (Array.isArray(els) ? els : [els]).filter(Boolean);
-    if (list.length === 0) return;
-    if (window.MathJax && typeof window.MathJax.typesetPromise === "function") {
-      return window.MathJax.typesetPromise(list).catch(function () {});
-    } else {
-      list.forEach(function (el) {
-        if (window.__mi2044MathQueue.indexOf(el) === -1) window.__mi2044MathQueue.push(el);
+  /* ---- Dựng công thức theo đợt -------------------------------------------
+     Phần đang nhìn thấy dựng ngay, phần còn lại dựng dần lúc máy rảnh, nên mở
+     bài dài (tới 900 công thức) không làm đứng trang. Khối đang ẩn lúc đưa vào
+     hàng đợi giữ đúng cỡ công thức mà MathJax dùng cho nội dung ẩn. */
+  const MATH = (function () {
+    const pending = new Set(), wasHidden = new WeakSet();
+    const anchors = !!(window.CSS && CSS.supports && CSS.supports("overflow-anchor", "auto"));
+    let budget = 160, onlyHidden = 0, timer = 0, loading = false, patched = false, unsorted = false, sortMenu = () => {}, waiters = [], lastMove = 0;
+    ["scroll", "touchmove", "wheel", "pointerdown", "keydown"].forEach((ev) => window.addEventListener(ev, () => { lastMove = performance.now(); }, { passive: true }));
+
+    const ready = () => !!window.__mi2044MathReady && !loading;
+    const shown = (el) => el.getClientRects().length > 0;
+    function markedHidden(el) { for (; el; el = el.parentElement) if (wasHidden.has(el)) return true; return false; }
+
+    function patch() {
+      if (patched) return;
+      patched = true;
+      const out = MathJax.startup.output, measure = out.measureMetrics;
+      out.measureMetrics = function (node, fam) {
+        if (!markedHidden(node)) return measure.call(this, node, fam);
+        const em = this.adaptor.fontSize(node), ex = em * this.options.exFactor;
+        return { em, ex, containerWidth: 1000000, lineWidth: 1000000, family: fam ? this.adaptor.fontFamily(node) : "",
+          scale: Math.max(this.options.minScale, this.options.matchFontHeight ? ex / this.font.params.x_height / em : 1) };
+      };
+      /* Menu chuột phải của MathJax xếp lại toàn bộ danh sách sau mỗi công thức; gộp thành một lần lúc cuối */
+      const doc = MathJax.startup.document, store = doc.menu && doc.menu.menu && doc.menu.menu.store;
+      if (store && typeof store.sort === "function") {
+        const sort = store.sort;
+        store.sort = function () { unsorted = true; };
+        sortMenu = () => { if (unsorted) { unsorted = false; sort.call(store); } };
+      }
+    }
+
+    /* Các phần tử nhỏ nhất chứa trực tiếp công thức chưa dựng */
+    function collect(root) {
+      const found = new Set(), w = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+        acceptNode: (n) => n.nodeType === 3 ? (/\$|\\[(\[]/.test(n.data) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP)
+          : /^(MJX-CONTAINER|SCRIPT|STYLE|TEXTAREA|PRE|CODE|TEMPLATE)$/.test(n.tagName) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_SKIP
+      });
+      while (w.nextNode()) found.add(w.currentNode.parentElement);
+      const isNew = [];
+      found.forEach((el) => {
+        for (let p = el.parentElement; p && root.contains(p); p = p.parentElement) if (found.has(p)) return;
+        if (!pending.has(el)) isNew.push(el);
+      });
+      isNew.forEach((el) => {
+        pending.add(el);
+        for (let p = el; p && p !== document.body && !shown(p); p = p.parentElement) wasHidden.add(p);
       });
     }
-  }
-  window.__mi2044FlushMath = function () {
-    if (window.__mi2044MathQueue.length > 0 && window.MathJax && typeof window.MathJax.typesetPromise === "function") {
-      const pending = window.__mi2044MathQueue.slice();
-      window.__mi2044MathQueue.length = 0;
-      window.MathJax.typesetPromise(pending).catch(function () {});
+
+    /* Bỏ khỏi MathJax những công thức thuộc nội dung đã gỡ khỏi trang */
+    function sweep() {
+      const list = MathJax.startup.document.math, dead = Array.from(list).filter((m) => !(m.start.node && m.start.node.isConnected));
+      if (dead.length) list.remove(...dead);
     }
-  };
+
+    function merge(doc, kept) { kept.push(...Array.from(doc.math)); doc.math = kept; }
+    /* Lấy các khối đầu danh sách cho tới khi đủ lượng TeX của một đợt */
+    function take(list) {
+      const out = [];
+      for (let n = 0, i = 0; i < list.length && (!i || n < budget); i++) { out.push(list[i]); n += cost(list[i]); }
+      return out;
+    }
+    function cost(el) { return 12 + ((el.textContent.match(/\$[^$]+\$/g) || []).join("").length); }
+
+    function run(els) {
+      els.forEach((el) => pending.delete(el));
+      patch();
+      window.__mi2044MathBusy = true;
+      /* Dựng trên danh sách riêng: khỏi sắp xếp lại mọi công thức cũ ở mỗi đợt */
+      const doc = MathJax.startup.document, kept = doc.math;
+      doc.math = new doc.options.MathList();
+      try { MathJax.typeset(els); }
+      catch (e) {
+        if (!e || !e.retry) return;
+        loading = true; /* MathJax đang tải thêm gói lệnh: chờ xong mới dựng tiếp */
+        const go = () => { merge(doc, kept); loading = false; near(); };
+        doc.renderPromise().then(go, go);
+      }
+      finally { if (!loading) merge(doc, kept); }
+    }
+
+    /* Dựng ngay những gì nằm trong hoặc sát màn hình */
+    function near() {
+      onlyHidden = 0;
+      if (!ready()) return;
+      for (let i = 0; i < 6 && ready(); i++) {
+        const vh = window.innerHeight, els = [];
+        pending.forEach((el) => {
+          if (!el.isConnected) { pending.delete(el); return; }
+          const r = el.getBoundingClientRect();
+          if ((r.width || r.height) && r.bottom > -40 && r.top < vh * 1.15) els.push(el);
+        });
+        if (!els.length) break;
+        run(els);
+      }
+      schedule();
+    }
+
+    function settle() { const w = waiters; waiters = []; w.forEach((f) => f()); }
+
+    function schedule() {
+      if (timer || !ready()) return;
+      if (!pending.size) { sortMenu(); settle(); return; }
+      timer = 1;
+      if (window.requestIdleCallback) requestIdleCallback(step, { timeout: 250 }); else setTimeout(step, 24);
+    }
+
+    function step() {
+      timer = 0;
+      if (!ready()) return;
+      const now = performance.now();
+      if (document.documentElement.hasAttribute("data-nav")) { timer = 1; setTimeout(step, 60); return; } /* đang chuyển trang */
+      const vh = window.innerHeight, on = [], below = [], above = [], off = [];
+      if (onlyHidden > 0) onlyHidden--; /* vừa kiểm tra: chỉ còn khối ẩn, khỏi đo lại vị trí */
+      const skip = onlyHidden > 0;
+      pending.forEach((el) => {
+        if (!el.isConnected) { pending.delete(el); return; }
+        if (skip) { off.push(el); return; }
+        const r = el.getBoundingClientRect();
+        if (!r.width && !r.height) off.push(el); else if (r.bottom < 0) above.push(el); else if (r.top > vh) below.push(el); else on.push(el);
+      });
+      if (!on.length && !below.length && !above.length) { if (!skip) onlyHidden = 12; settle(); }
+      const moving = now - lastMove < 200;
+      let els, ref = null, y = 0;
+      if (on.length) els = take(on);
+      else if (below.length) els = take(below);
+      else if (moving) { timer = 1; setTimeout(step, 120); return; } /* phần còn lại đợi ngừng cuộn */
+      else if (above.length) {
+        els = take(above.reverse());
+        if (!anchors) { ref = document.elementFromPoint(window.innerWidth / 2, vh / 2); if (ref) y = ref.getBoundingClientRect().top; }
+      } else els = take(off);
+      if (els.length) {
+        run(els);
+        if (ref && ref.isConnected) { const d = ref.getBoundingClientRect().top - y; if (d) window.scrollBy({ top: d, behavior: "instant" }); }
+        else void document.documentElement.scrollHeight;
+        const ms = performance.now() - now;
+        budget = Math.max(60, Math.min(1500, budget * Math.max(0.5, Math.min(1.3, 14 / ms))));
+      }
+      schedule();
+    }
+
+    /* Trả về lời hứa xong khi mọi công thức đang hiển thị đã dựng */
+    function add(els) {
+      const list = (Array.isArray(els) ? els : [els]).filter(Boolean);
+      if (!list.length) return Promise.resolve();
+      list.forEach(collect);
+      const p = new Promise((ok) => waiters.push(ok));
+      if (window.__mi2044MathReady) { sweep(); near(); }
+      return p;
+    }
+    function all() { pending.forEach((el) => { if (!el.isConnected) pending.delete(el); }); if (ready() && pending.size) run(Array.from(pending)); }
+    /* mở phần đang ẩn: dựng ngay công thức vừa hiện */
+    document.addEventListener("click", () => { if (pending.size) requestAnimationFrame(near); });
+    window.addEventListener("beforeprint", all);
+    return { add, near, all, left: () => pending.size };
+  })();
+  function safeTypeset(els) { return MATH.add(els); }
+  window.__mi2044FlushMath = MATH.near;
 
   function getJSON(key, fallback) {
     try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
@@ -3096,7 +3246,7 @@ window.IOSNav = function (cfg) {
       });
 
       if (visibleCount === 0) {
-        html = `<div class="empty-state"><p><strong>Không tìm thấy bài học phù hợp với "${query}".</strong></p><p>Thử tìm theo tên khái niệm (ví dụ: <em>Newton</em>, <em>Simpson</em>, <em>Jacobi</em>) hoặc số bài tập (ví dụ: <em>BT 3.5</em>).</p></div>`;
+        html = `<div class="empty-state"><p><strong>Không tìm thấy bài học phù hợp với "${query.replace(/&/g, "&amp;").replace(/</g, "&lt;")}".</strong></p><p>Thử tìm theo tên khái niệm (ví dụ: <em>Newton</em>, <em>Simpson</em>, <em>Jacobi</em>) hoặc số bài tập (ví dụ: <em>BT 3.5</em>).</p></div>`;
       }
       container.innerHTML = html;
       updateProgressUI();
@@ -3460,14 +3610,15 @@ window.IOSNav = function (cfg) {
     window.G2SRS.lesson(viewLesson, lessonId);
     initBttkGrading(viewLesson);
     SPRINT.lesson(viewLesson, lessonId, anchor);
+    if (!anchor) { safeTypeset(viewLesson); return; }
+    const jump = () => { const el = document.getElementById(anchor); if (el) el.scrollIntoView({ block: "start", behavior: "instant" }); };
+    const evs = ["wheel", "touchmove", "keydown"], stop = () => { moved = true; evs.forEach((ev) => window.removeEventListener(ev, stop)); };
+    let moved = false;
+    evs.forEach((ev) => window.addEventListener(ev, stop, { passive: true }));
+    jump();
     const settled = safeTypeset(viewLesson);
-    if (anchor) {
-      const jump = () => { const el = document.getElementById(anchor); if (el) el.scrollIntoView({ block: "start", behavior: "instant" }); };
-      setTimeout(jump, 40);
-      let moved = false;
-      ["wheel", "touchmove", "keydown"].forEach((ev) => window.addEventListener(ev, () => { moved = true; }, { once: true, passive: true }));
-      if (settled) settled.then(() => { if (!moved) jump(); });
-    }
+    setTimeout(() => { if (!moved) { jump(); MATH.near(); } }, 40);
+    settled.then(() => { if (!moved && document.body.getAttribute("data-lesson-id") === lessonId) jump(); stop(); });
   }
 
   /* ---- Exams View ---- */
@@ -3503,17 +3654,23 @@ window.IOSNav = function (cfg) {
       if (secondsLeft === 0) timerEl.classList.add("expired");
       else if (secondsLeft <= 300) timerEl.classList.add("warn");
     }
-    function stopTimer() { if (timerHandle) { clearInterval(timerHandle); timerHandle = null; } }
+    /* Tính theo đồng hồ thật: trình duyệt làm chậm setInterval khi tab chạy nền */
+    let deadline = 0;
+    function syncTimer() {
+      const left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+      if (left !== secondsLeft) { secondsLeft = left; updateTimerUI(); }
+    }
+    function stopTimer() { if (timerHandle) { syncTimer(); clearInterval(timerHandle); timerHandle = null; } }
     examStopTimerFn = stopTimer;
     function resetTimer(minutes) { stopTimer(); secondsLeft = minutes * 60; updateTimerUI(); }
 
     document.getElementById("timer-start-btn").addEventListener("click", function () {
       if (timerHandle || secondsLeft <= 0) return;
+      deadline = Date.now() + secondsLeft * 1000;
       timerHandle = setInterval(function () {
-        secondsLeft = Math.max(0, secondsLeft - 1);
-        updateTimerUI();
+        syncTimer();
         if (secondsLeft === 0) stopTimer();
-      }, 1000);
+      }, 250);
     });
     document.getElementById("timer-pause-btn").addEventListener("click", stopTimer);
     document.getElementById("timer-reset-btn").addEventListener("click", function () {
@@ -3658,6 +3815,7 @@ window.IOSNav = function (cfg) {
       if (menuBtn) menuBtn.style.display = "none";
       if (subBrand) subBrand.textContent = "Đại học Bách khoa Hà Nội";
       if (homeRenderFn) homeRenderFn();
+      if (window.MathJax && window.MathJax.typeset) safeTypeset(vHome);
       renderPane(hash.slice(1).replace(/^flashcards-.*/, "flashcards") || "lessons");
       window.scrollTo({ top: 0, behavior: "instant" });
     }
@@ -3667,6 +3825,7 @@ window.IOSNav = function (cfg) {
     initTheme();
     initHomeView();
     handleRoute();
+    safeTypeset(document.getElementById("view-home"));
     window.addEventListener("hashchange", handleRoute);
   });
 })();
@@ -3718,6 +3877,8 @@ window.IOSNav = function (cfg) {
     if (!n) { if (b) b.remove(); } else if (f) { if (!b) { b = document.createElement('span'); b.className = 'sk-bdg'; f.appendChild(b); } if (b.textContent !== String(n)) { b.textContent = n; b.setAttribute('aria-label', n + ' thẻ đến hạn'); } }
   }
   function paint() { queued = false; tabs(); chapters(); rings(); document.querySelectorAll('input[type=range]:not([data-sk])').forEach(function (r) { r.dataset.sk = 1; fillRange(r); }); prog(); }
+  var progQ = false;
+  function progSoon() { if (!progQ) { progQ = true; requestAnimationFrame(function () { progQ = false; prog(); }); } }
   function ask() { if (!queued) { queued = true; setTimeout(paint, 0); } }
   function prog() { var h = html.scrollHeight - innerHeight; bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, scrollY / h) : 0) + ')'; }
   /* vuốt mép trái để quay lại */
@@ -3751,9 +3912,12 @@ window.IOSNav = function (cfg) {
       try { if (navigator.vibrate) navigator.vibrate(8); } catch (x) {}
       if (a.getAttribute('href') === location.hash || (!location.hash && a === nav.querySelector('a[aria-current]'))) { e.preventDefault(); scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' }); }
     });
-    addEventListener('scroll', prog, { passive: true });
+    addEventListener('scroll', progSoon, { passive: true });
     document.addEventListener('input', function (e) { if (e.target.type === 'range') fillRange(e.target); });
-    new MutationObserver(ask).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-current', 'hidden'] });
+    new MutationObserver(function (L) {
+      if (window.__mi2044MathBusy) { window.__mi2044MathBusy = false; if (L.every(function (m) { return m.type === 'childList' && !m.target.closest('[data-pane],nav'); })) return progSoon(); }
+      ask();
+    }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-current', 'hidden'] });
     swipe(); paint();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
@@ -3761,5 +3925,6 @@ window.IOSNav = function (cfg) {
 /*<SKIN*/</script>
 <i id="page-ready" hidden></i>
 <script>__hubShow()</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})</script>
 </body>
 </html>

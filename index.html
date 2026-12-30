@@ -4,23 +4,48 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Môn đại cương">
+<meta name="apple-mobile-web-app-title" content="Môn học">
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<title>Toán, Vật lí và Tin học đại cương</title>
-<meta name="description" content="Tự học 6 học phần Toán, 2 học phần Vật lí và Tin học đại cương.">
+<title>Môn học</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta name="description" content="Tự học 11 học phần: Toán, Vật lí, Tin học và chuyên ngành Điều khiển – Tự động hoá.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235856d6'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-size='17' font-weight='800' fill='white'%3E∫%3C/text%3E%3C/svg%3E">
 <script>
 /* Link cũ của Giải tích 1 trỏ vào trang này kèm #..., chuyển tiếp để không hỏng */
+var HT = null; try { HT = localStorage.getItem('hub_theme'); } catch (e) {}
+if (HT) document.documentElement.dataset.t = HT;
 if (location.hash.length > 1) location.replace('giai-tich-1-mi1111.html' + location.hash);
 </script>
 <style>
 :root{color-scheme:light dark;--bg:#f2f2f7;--card:#fff;--tx:#000;--tx2:#5c5c62;--sep:rgba(60,60,67,.18);--fill:rgba(120,120,128,.16);--acc:#5856d6;--cta:#5856d6}
-@media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--tx:#fff;--tx2:#aeaeb4;--sep:rgba(84,84,88,.6);--fill:rgba(120,120,128,.32);--acc:#a5a3ff}}
+:root[data-t=light]{color-scheme:light}:root[data-t=dark]{color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-t=light]){--bg:#000;--card:#1c1c1e;--tx:#fff;--tx2:#aeaeb4;--sep:rgba(84,84,88,.6);--fill:rgba(120,120,128,.32);--acc:#a5a3ff}}
+:root[data-t=dark]{--bg:#000;--card:#1c1c1e;--tx:#fff;--tx2:#aeaeb4;--sep:rgba(84,84,88,.6);--fill:rgba(120,120,128,.32);--acc:#a5a3ff}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 main{max-width:920px;margin:0 auto;padding:calc(40px + env(safe-area-inset-top)) 16px calc(48px + env(safe-area-inset-bottom))}
-h1{margin:0 0 20px;font-size:34px;line-height:1.18;letter-spacing:-.4px;text-wrap:balance}
+button,input{font:inherit;color:inherit;border:0;background:none;padding:0}button{cursor:pointer;-webkit-user-select:none;user-select:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+#gear{min-height:44px;padding:0 4px;color:var(--acc)}
+#q{width:100%;height:46px;border-radius:14px;background:var(--fill);padding:0 16px;margin-bottom:16px;-webkit-appearance:none;appearance:none}#q::placeholder{color:var(--tx2);opacity:1}
+.l{margin:0;padding:0;list-style:none;background:var(--card);border-radius:22px;overflow:hidden}
+.l a,.l button{display:flex;gap:12px;align-items:center;width:100%;min-height:52px;padding:10px 16px;text-align:left;position:relative}.l a:active,.l button:active{background:var(--fill)}
+.l li+li>*::before{content:'';position:absolute;left:16px;right:0;top:0;height:.5px;background:var(--sep)}
+.l .t{flex:1;min-width:0}.l small{display:block;color:var(--tx2);font-size:14px}.l .v{color:var(--tx2);font-variant-numeric:tabular-nums}
+.l .i{width:36px;height:36px;border-radius:10px;font-size:13px}
+.none{color:var(--tx2);padding:4px 6px}
+dialog{border:0;padding:0;color:inherit;background:var(--bg);width:min(520px,100%);max-width:100%;max-height:88dvh;margin:auto auto 0;border-radius:26px 26px 0 0;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.4)}dialog>div{padding:20px 16px calc(24px + env(safe-area-inset-bottom))}
+dialog h2{margin:0 6px 4px}dialog h3{margin:20px 6px 8px;font-size:15px;font-weight:600;color:var(--tx2)}dialog p{margin:8px 6px 0;color:var(--tx2);font-size:14px}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--fill);border-radius:14px;padding:3px}.sg button{min-height:42px;border-radius:11px;font-size:16px}.sg button[aria-pressed=true]{background:var(--card);font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.14)}
+:root[data-t=dark] .sg button[aria-pressed=true]{background:#636366}@media(prefers-color-scheme:dark){:root:not([data-t=light]) .sg button[aria-pressed=true]{background:#636366}}
+.ok{display:block;width:100%;min-height:50px;margin-top:22px;border-radius:16px;background:var(--cta);color:#fff;font-weight:600}
+@media(min-width:600px){dialog{margin:auto;border-radius:26px}}
+dialog[open]{animation:up .5s cubic-bezier(.32,.72,0,1)}@keyframes up{from{transform:translateY(60px);opacity:0}}
+h1{margin:0;font-size:34px;line-height:1.18;letter-spacing:-.4px;text-wrap:balance}
 h2{margin:28px 6px 10px;font-size:22px;letter-spacing:-.2px}
 a{color:inherit;text-decoration:none}
 a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -36,7 +61,7 @@ a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .p{display:block;height:5px;border-radius:3px;background:var(--fill);margin-top:7px;overflow:hidden}
 .p i{display:block;height:100%;border-radius:3px;background:var(--acc)}
 footer{margin:28px 6px 0;color:var(--tx2);font-size:14px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.01ms!important}}
 </style>
 <!-- Chuyển động lò xo (response 0.42, damping 0.76) giữa menu và môn học. Trang mới dựng xong mới hiện -->
 <link rel="expect" href="#page-ready" blocking="render">
@@ -80,74 +105,181 @@ addEventListener('pageshow',function(e){if(e.persisted)reset()});
 </head>
 <body>
 <main>
-<h1 class="hub-item">Toán, Vật lí và Tin học</h1>
-<a class="last hub-item" id="last" hidden><small>Học tiếp</small><b></b></a>
+<header class="hub-item"><h1>Môn học</h1><button id="gear" type="button">Cài đặt</button></header>
+<input id="q" class="hub-item" type="search" placeholder="Tìm bài học trong mọi môn" aria-label="Tìm bài học trong mọi môn" autocomplete="off" enterkeyhint="search">
+<div id="found" hidden></div>
+<div id="home">
+<a class="last hub-item" id="last" hidden><small></small><b></b></a>
+<div id="due"></div>
 <div id="root"></div>
-<footer>Tiến độ lưu trong trình duyệt của máy này.</footer>
+<footer></footer>
+</div>
 <noscript>Trang cần bật JavaScript.</noscript>
 </main>
+<dialog id="set" aria-labelledby="set-t"><div>
+<h2 id="set-t">Cài đặt</h2>
+<h3>Giao diện của mọi môn</h3>
+<div class="sg" id="theme"><button type="button" data-v="">Tự động</button><button type="button" data-v="light">Sáng</button><button type="button" data-v="dark">Tối</button></div>
+<h3>Tiến độ của mọi môn</h3>
+<ul class="l"><li><button type="button" id="exp"><span class="t">Lưu tiến độ ra tệp<small>Một tệp cho cả 11 môn</small></span></button></li>
+<li><button type="button" id="imp"><span class="t">Nạp tiến độ từ tệp<small>Dùng khi đổi máy hoặc đổi trình duyệt</small></span></button></li></ul>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<p id="msg" role="status">Tiến độ chỉ nằm trong trình duyệt của máy này.</p>
+<h3>Học khi không có mạng</h3>
+<p id="off">Đang kiểm tra…</p>
+<button type="button" class="ok" id="close">Xong</button>
+</div></dialog>
 <script>
 (function () {
-  var LAST = 'hub_last';
-  /* k: khóa lưu tiến độ, n: số bài, t: cách đọc tiến độ của môn đó */
+  var LAST = 'hub_last', $ = function (i) { return document.getElementById(i); };
+  /* k: khóa lưu tiến độ, n: số bài, s: cách lưu của môn (m: Toán, d: Đại số, p: Vật lí, h: IT/EE), r: trang ôn thẻ */
   var G = [
     ['Toán', [
-      { f: 'giai-tich-1-mi1111.html', t: 'Giải tích 1', c: 'MI1111', i: 'GT1', k: 'mi1111_completed_v1', n: 17, b: '#a6192e' },
-      { f: 'giai-tich-2-mi1121.html', t: 'Giải tích 2', c: 'MI1121', i: 'GT2', k: 'mi1121_completed_v1', n: 17, b: '#5856d6' },
-      { f: 'giai-tich-3-mi1131.html', t: 'Giải tích 3', c: 'MI1131', i: 'GT3', k: 'mi1131_completed_v1', n: 17, b: '#0068d6' },
-      { f: 'mi1141-dai-so-2-tuan.html', t: 'Đại số', c: 'MI1141', i: 'ĐS', k: 'mi1141_sprint_v1', n: 14, b: '#1f7a37', s: 1 },
-      { f: 'xac-suat-thong-ke-mi2034.html', t: 'Xác suất thống kê', c: 'MI2034', i: 'XS', k: 'mi2034_completed_v1', n: 15, b: '#a34a00' },
-      { f: 'phuong-phap-tinh-mi2044.html', t: 'Phương pháp tính', c: 'MI2044', i: 'PPT', k: 'mi2044_completed_v1', n: 15, b: '#0e7083' }
+      { f: 'giai-tich-1-mi1111.html', t: 'Giải tích 1', c: 'MI1111', i: 'GT1', k: 'mi1111_completed_v1', n: 17, b: '#a6192e', s: 'm' },
+      { f: 'giai-tich-2-mi1121.html', t: 'Giải tích 2', c: 'MI1121', i: 'GT2', k: 'mi1121_completed_v1', n: 17, b: '#5856d6', s: 'm' },
+      { f: 'giai-tich-3-mi1131.html', t: 'Giải tích 3', c: 'MI1131', i: 'GT3', k: 'mi1131_completed_v1', n: 17, b: '#0068d6', s: 'm' },
+      { f: 'mi1141-dai-so-2-tuan.html', t: 'Đại số', c: 'MI1141', i: 'ĐS', k: 'mi1141_sprint_v1', n: 14, b: '#1f7a37', s: 'd' },
+      { f: 'xac-suat-thong-ke-mi2034.html', t: 'Xác suất thống kê', c: 'MI2034', i: 'XS', k: 'mi2034_completed_v1', n: 15, b: '#a34a00', s: 'm' },
+      { f: 'phuong-phap-tinh-mi2044.html', t: 'Phương pháp tính', c: 'MI2044', i: 'PPT', k: 'mi2044_completed_v1', n: 15, b: '#0e7083', s: 'm' }
     ]],
     ['Vật lí', [
-      { f: 'vat-ly-1-ph1014.html', t: 'Vật lí 1', c: 'PH1014', i: 'VL1', k: 'ph-PH1014', n: 19, b: '#8944ab' },
-      { f: 'vat-ly-2-ph1024.html', t: 'Vật lí 2', c: 'PH1024', i: 'VL2', k: 'ph-PH1024', n: 17, b: '#0a63d1' }
+      { f: 'vat-ly-1-ph1014.html', t: 'Vật lí 1', c: 'PH1014', i: 'VL1', k: 'ph-PH1014', n: 19, b: '#8944ab', s: 'p' },
+      { f: 'vat-ly-2-ph1024.html', t: 'Vật lí 2', c: 'PH1024', i: 'VL2', k: 'ph-PH1024', n: 17, b: '#0a63d1', s: 'p' }
     ]],
     ['Tin học', [
-      { f: 'tin-hoc-dai-cuong-it1014.html', t: 'Tin học đại cương', c: 'IT1014', i: 'IT', k: 'study-it1014', n: 47, b: '#0a6e5c' }
+      { f: 'tin-hoc-dai-cuong-it1014.html', t: 'Tin học đại cương', c: 'IT1014', i: 'IT', k: 'study-it1014', n: 47, b: '#0a6e5c', s: 'h' }
+    ]],
+    ['Chuyên ngành', [
+      { f: 'EE3140_May_dien_1.html', t: 'Máy điện 1', c: 'EE3140', i: 'MĐ1', k: 'study-ee3140', n: 60, b: '#b93d0a', s: 'h' },
+      { f: 'EE3286_Ly_thuyet_dieu_khien.html', t: 'Lý thuyết điều khiển', c: 'EE3286', i: 'ĐK', k: 'study-ee3286', n: 52, b: '#5856d6', s: 'h' }
     ]]
-  ];
-  function read(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+  ], ALL = [].concat.apply([], G.map(function (g) { return g[1]; }));
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function put(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+  function read(k) { try { return JSON.parse(get(k)); } catch (e) { return null; } }
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   function done(x) {
     var d = read(x.k), n;
     if (Array.isArray(d)) n = d.length;
     else {
       d = (d && d.done) || {};
-      n = Object.keys(d).filter(function (k) { return d[k] && (!x.s || /^r\d\d$/.test(k)); }).length;
-      if (x.s && d.r09a && d.r09b) n++; /* Đại số: bài 09 học trong hai phần */
+      n = Object.keys(d).filter(function (k) { return d[k] && (x.s !== 'd' || /^r\d\d$/.test(k)); }).length;
+      if (x.s === 'd' && d.r09a && d.r09b) n++; /* Đại số: bài 09 học trong hai phần */
     }
     return Math.min(n, x.n);
   }
+  /* số thẻ đã học và tới hạn ôn hôm nay */
+  function due(x) {
+    var d = new Date(), iso = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2), num = Math.floor((d - d.getTimezoneOffset() * 6e4) / 864e5), o;
+    if (x.s === 'm' || x.s === 'd') { o = read(x.k.slice(0, 7) + 'fc_v1') || {}; return Object.keys(o).filter(function (k) { return o[k] && o[k].due && o[k].due <= iso; }).length; }
+    o = read(x.k) || {}; o = (x.s === 'p' ? o.c : o.srs) || {};
+    return Object.keys(o).filter(function (k) { var v = o[k] && o[k].d; return v !== undefined && v <= (typeof v === 'string' ? iso : num); }).length;
+  }
+  var REV = { m: '#flashcards-due', d: '#flashcard', p: '#on-the', h: '#on-the' };
+  function ic(x) { return '<span class="i" style="--k:' + x.b + '" aria-hidden="true">' + x.i + '</span>'; }
   function draw() {
-    var last = null; try { last = localStorage.getItem(LAST); } catch (e) {}
-    var L = document.getElementById('last'); L.hidden = true;
-    document.getElementById('root').innerHTML = G.map(function (g) {
+    var last = get(LAST), L = $('last'), sum = 0, tot = 0; L.hidden = true;
+    if (!last && get('hub_last_cn')) last = get('hub_last_cn');
+    $('root').innerHTML = G.map(function (g) {
       return '<h2 class="hub-item">' + g[0] + '</h2><ul class="grid">' + g[1].map(function (x) {
-        var n = done(x);
-        if (x.f === last) { L.hidden = false; L.href = x.f; L.lastChild.textContent = x.t; }
-        return '<li class="hub-item"><a class="c" href="' + x.f + '"><span class="i" style="--k:' + x.b + '" aria-hidden="true">' + x.i + '</span><span class="m"><b>' + x.t + '</b><small><span>' + x.c + '</span><span>' + n + '/' + x.n + ' bài</span></small><span class="p" aria-hidden="true"><i style="width:' + n / x.n * 100 + '%"></i></span></span></a></li>';
+        var n = done(x); sum += n; tot += x.n;
+        if (x.f === last) { L.hidden = false; L.href = x.f; L.firstChild.textContent = 'Học tiếp, đã xong ' + n + '/' + x.n + ' bài'; L.lastChild.textContent = x.t; }
+        return '<li class="hub-item"><a class="c" href="' + x.f + '">' + ic(x) + '<span class="m"><b>' + x.t + '</b><small><span>' + x.c + '</span><span>' + n + '/' + x.n + ' bài</span></small><span class="p" aria-hidden="true"><i style="width:' + n / x.n * 100 + '%"></i></span></span></a></li>';
       }).join('') + '</ul>';
     }).join('');
+    var D = ALL.map(function (x) { return [x, due(x)]; }).filter(function (a) { return a[1]; });
+    $('due').innerHTML = D.length ? '<h2 class="hub-item">Thẻ cần ôn hôm nay</h2><ul class="l hub-item">' + D.map(function (a) { return '<li><a class="r" href="' + a[0].f + REV[a[0].s] + '">' + ic(a[0]) + '<span class="t">' + a[0].t + '</span><span class="v">' + a[1] + ' thẻ</span></a></li>'; }).join('') + '</ul>' : '';
+    document.querySelector('footer').textContent = 'Đã xong ' + sum + '/' + tot + ' bài của cả ' + ALL.length + ' môn. Tiến độ lưu trong trình duyệt của máy này.';
   }
   document.addEventListener('click', function (e) {
-    var a = e.target.closest('.c, .last'); if (a) try { localStorage.setItem(LAST, a.getAttribute('href')); } catch (x) {}
+    var a = e.target.closest('.c, .last, .r'); if (a) put(LAST, a.getAttribute('href').split('#')[0]);
   });
-  addEventListener('pageshow', function (e) { if (e.persisted) draw(); }); draw();
-})();
-</script>
-<script>
-/* Tải sẵn các môn vào bộ nhớ đệm khi menu rảnh, và ngay khi chạm vào một môn */
-(function () {
-  var got = {}, C = navigator.connection || {};
+
+  /* tìm bài: gõ không dấu cũng được, ưu tiên tên bài */
+  var IX = null, wait = null, q = $('q');
+  function N(t) { return String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase(); }
+  function index() {
+    return wait || (wait = fetch('assets/tim.json').then(function (r) { return r.json(); }).then(function (o) {
+      IX = []; ALL.forEach(function (x) { (o[x.f] || []).forEach(function (l, i) { IX.push({ x: x, t: l[0], h: x.f + '#' + l[1], i: i + 1, a: N(l[0]), b: ' ' + N(l[0] + ' ' + l[2] + ' ' + x.t + ' ' + x.c).replace(/[^a-z0-9]+/g, ' ') }); }); });
+    }).catch(function () { wait = null; }));
+  }
+  function find() {
+    var s = N(q.value.trim()), F = $('found'); F.hidden = !s; $('home').hidden = !!s; if (!s) return;
+    if (!IX) { F.innerHTML = '<p class="none">Đang tải danh sách bài…</p>'; index().then(function () { if (IX) find(); else F.innerHTML = '<p class="none">Chưa tải được danh sách bài. Kiểm tra mạng rồi thử lại.</p>'; }); return; }
+    var w = s.replace(/[^a-z0-9]+/g, ' ').trim().split(' '), p = ' ' + w.join(' ');
+    /* mọi từ đều có trong tên bài, hoặc cả cụm có trong phần mô tả */
+    var R = w[0] ? IX.filter(function (r) { return r.b.indexOf(p) >= 0 || w.every(function (k) { return (' ' + r.a.replace(/[^a-z0-9]+/g, ' ')).indexOf(' ' + k) >= 0; }); }) : [];
+    function sc(r) { return r.a.indexOf(s) === 0 ? 3 : r.a.indexOf(s) > 0 ? 2 : w.every(function (k) { return r.a.indexOf(k) >= 0; }) ? 1 : 0; }
+    R = R.map(function (r, i) { return [sc(r), i, r]; }).sort(function (a, b) { return b[0] - a[0] || a[1] - b[1]; });
+    F.innerHTML = R.length ? '<ul class="l">' + R.slice(0, 30).map(function (a) { var r = a[2]; return '<li><a class="r" href="' + esc(r.h) + '">' + ic(r.x) + '<span class="t">' + esc(r.t) + '<small>' + r.x.t + '</small></span></a></li>'; }).join('') + '</ul>' + (R.length > 30 ? '<p class="none">Còn ' + (R.length - 30) + ' bài nữa. Gõ thêm từ để lọc.</p>' : '') : '<p class="none">Không thấy bài nào có “' + esc(q.value.trim()) + '”. Thử từ ngắn hơn.</p>';
+  }
+  q.addEventListener('focus', index); q.addEventListener('input', find);
+
+  /* cài đặt */
+  var S = $('set'), msg = $('msg');
+  function themeUI() { var t = get('hub_theme') || ''; document.querySelectorAll('#theme button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === t); }); }
+  $('theme').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return; var v = b.dataset.v || null;
+    put('hub_theme', v); if (v) document.documentElement.dataset.t = v; else delete document.documentElement.dataset.t;
+    ALL.forEach(function (x) {
+      if (x.s === 'm' || x.s === 'd') put(x.k.slice(0, 7) + 'theme_v1', v);
+      else if (x.s === 'h') { var o = read(x.k) || {}; o.theme = v || 'auto'; put(x.k, JSON.stringify(o)); }
+    });
+    put('ph-theme', v); themeUI();
+  });
+  $('gear').onclick = function () { themeUI(); offline(); S.showModal(); };
+  $('close').onclick = function () { S.close(); };
+  S.addEventListener('click', function (e) { if (e.target === S) S.close(); });
+  var OURS = /^(mi\d{4}_|ph-|study-|hub_last)/;
+  function keys() { var a = []; for (var i = 0; i < localStorage.length; i++) if (OURS.test(localStorage.key(i))) a.push(localStorage.key(i)); return a; }
+  $('exp').onclick = function () {
+    var o = { app: 'mon-hoc', v: 1, at: Date.now(), data: {} }; keys().forEach(function (k) { o.data[k] = get(k); });
+    var a = document.createElement('a'), d = new Date(); a.href = URL.createObjectURL(new Blob([JSON.stringify(o)], { type: 'application/json' }));
+    a.download = 'tien-do-moi-mon-' + d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2) + '.json'; a.click();
+    msg.textContent = 'Đã tạo tệp tiến độ. Cất tệp này ở nơi an toàn, ví dụ Drive.';
+  };
+  $('imp').onclick = function () { $('file').value = ''; $('file').click(); };
+  $('file').onchange = function () {
+    var f = this.files[0]; if (!f) return;
+    f.text().then(function (t) {
+      var o; try { o = JSON.parse(t); } catch (e) {}
+      if (!o || o.app !== 'mon-hoc' || !o.data) return msg.textContent = o && (o.done || o.data) ? 'Đây là tệp của riêng một môn. Hãy mở môn đó rồi nạp tệp trong môn.' : 'Tệp này không phải tệp tiến độ.';
+      var ks = Object.keys(o.data);
+      if (!ks.length || ks.some(function (k) { if (!OURS.test(k) || typeof o.data[k] !== 'string') return true; if (/theme|hub_last/.test(k)) return !/^[\w.-]{1,60}$/.test(o.data[k]); try { JSON.parse(o.data[k]); return false; } catch (e) { return true; } })) return msg.textContent = 'Tệp bị hỏng hoặc có dữ liệu lạ nên không nạp.';
+      if (!confirm('Tệp lưu ngày ' + new Date(o.at).toLocaleDateString('vi-VN') + '. Toàn bộ tiến độ trên máy này sẽ được thay bằng tệp. Tiếp tục?')) return;
+      var old = {}; keys().forEach(function (k) { old[k] = get(k); });
+      function write(d) { keys().forEach(function (k) { localStorage.removeItem(k); }); Object.keys(d).forEach(function (k) { localStorage.setItem(k, d[k]); }); }
+      try { write(o.data); msg.textContent = 'Đã nạp tiến độ.'; } catch (e) { try { write(old); } catch (x) {} msg.textContent = 'Không đủ chỗ trong trình duyệt. Tiến độ cũ vẫn giữ nguyên.'; }
+      draw();
+    });
+  };
+
+  /* tải sẵn mọi môn để mở nhanh và học được khi mất mạng */
+  var C = navigator.connection || {}, slim = C.saveData || /2g|3g/.test(C.effectiveType || ''), URLS = ALL.map(function (x) { return x.f; });
+  var EXTRA = ['mathjax/tex-mml-chtml.js', 'katex/katex.min.css', 'katex/katex.min.js', 'katex/auto-render.min.js', 'fonts/jetbrains-mono.css', 'tim.json'].concat(["mathjax/output/chtml/fonts/woff-v2/MathJax_AMS-Regular.woff", "mathjax/output/chtml/fonts/woff-v2/MathJax_Calligraphic-Bold.woff", "mathjax/output/chtml/fonts/woff-v2/MathJax_Calligraphic-Regular.woff", "mathjax/output/chtml/fonts/woff-v2/MathJax_Fraktur-Bold.woff", "mathjax/output/chtml/fonts/woff-v2/MathJax_Fraktur-Regular.woff", "mathjax/output/chtml/fonts/woff-v2/MathJax_Main-Bold.woff", "mathjax/output/chtml/fonts/woff-v2/MathJax_Main-Italic.woff", "mathjax/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff", "mathjax/output/chtml/fonts/woff-v2/MathJax_Math-BoldItalic.woff", "mathjax/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff", "mathjax/output/chtml/fonts/woff-v2/MathJax_Math-Regular.woff", "mathjax/output/chtml/fonts/woff-v2/MathJax_SansSerif-Bold.woff", "mathjax/output/chtml/fonts/woff-v2/MathJax_SansSerif-Italic.woff", "mathjax/output/chtml/fonts/woff-v2/MathJax_SansSerif-Regular.woff", "mathjax/output/chtml/fonts/woff-v2/MathJax_Script-Regular.woff", "mathjax/output/chtml/fonts/woff-v2/MathJax_Size1-Regular.woff", "mathjax/output/chtml/fonts/woff-v2/MathJax_Size2-Regular.woff", "mathjax/output/chtml/fonts/woff-v2/MathJax_Size3-Regular.woff", "mathjax/output/chtml/fonts/woff-v2/MathJax_Size4-Regular.woff", "mathjax/output/chtml/fonts/woff-v2/MathJax_Typewriter-Regular.woff", "mathjax/output/chtml/fonts/woff-v2/MathJax_Vector-Bold.woff", "mathjax/output/chtml/fonts/woff-v2/MathJax_Vector-Regular.woff", "mathjax/output/chtml/fonts/woff-v2/MathJax_Zero.woff", "katex/fonts/KaTeX_AMS-Regular.woff2", "katex/fonts/KaTeX_Caligraphic-Bold.woff2", "katex/fonts/KaTeX_Caligraphic-Regular.woff2", "katex/fonts/KaTeX_Fraktur-Bold.woff2", "katex/fonts/KaTeX_Fraktur-Regular.woff2", "katex/fonts/KaTeX_Main-Bold.woff2", "katex/fonts/KaTeX_Main-BoldItalic.woff2", "katex/fonts/KaTeX_Main-Italic.woff2", "katex/fonts/KaTeX_Main-Regular.woff2", "katex/fonts/KaTeX_Math-BoldItalic.woff2", "katex/fonts/KaTeX_Math-Italic.woff2", "katex/fonts/KaTeX_SansSerif-Bold.woff2", "katex/fonts/KaTeX_SansSerif-Italic.woff2", "katex/fonts/KaTeX_SansSerif-Regular.woff2", "katex/fonts/KaTeX_Script-Regular.woff2", "katex/fonts/KaTeX_Size1-Regular.woff2", "katex/fonts/KaTeX_Size2-Regular.woff2", "katex/fonts/KaTeX_Size3-Regular.woff2", "katex/fonts/KaTeX_Size4-Regular.woff2", "katex/fonts/KaTeX_Typewriter-Regular.woff2", "fonts/jetbrains-mono-latin-500-normal.woff2", "fonts/jetbrains-mono-latin-700-normal.woff2", "fonts/jetbrains-mono-vietnamese-500-normal.woff2", "fonts/jetbrains-mono-vietnamese-700-normal.woff2", "ee3140/cuctu.jpg", "ee3140/dayquan.jpg", "ee3140/haap.jpg", "ee3140/kdbcut.jpg", "ee3140/loithep.jpg", "ee3140/longsoc.jpg", "ee3140/mbacat.jpg", "ee3140/mdcut.jpg", "ee3140/mdthao.jpg", "ee3140/namcham.jpg", "ee3140/phanung.jpg", "ee3140/roto.jpg", "ee3140/ruotmba.jpg", "ee3140/stato.jpg"]).map(function (a) { return 'assets/' + a; });
+  function offline() {
+    if (!window.caches) { $('off').textContent = 'Trình duyệt này không hỗ trợ. Trang vẫn dùng được khi có mạng.'; return; }
+    caches.open('mon-hoc').then(function (c) { return Promise.all(URLS.concat(EXTRA).map(function (u) { return c.match(u); })); }).then(function (a) {
+      var n = a.slice(0, URLS.length).filter(Boolean).length;
+      $('off').textContent = a.every(Boolean) ? 'Đã tải đủ 11 môn, mở được khi không có mạng.' : 'Đã tải ' + n + '/' + URLS.length + ' môn. ' + (slim ? 'Đang dùng mạng chậm hoặc tiết kiệm dữ liệu nên chỉ tải môn bạn mở.' : 'Phần còn lại đang tải, để trang này mở thêm một lát.');
+    }).catch(function () {});
+  }
+  var got = {};
   function warm(u) { if (got[u]) return Promise.resolve(); got[u] = 1; return fetch(u, { priority: 'low' }).then(function (r) { return r.blob(); }).catch(function () { got[u] = 0; }); }
   addEventListener('pointerdown', function (e) { var a = e.target.closest('.c, .last'); if (a) warm(a.href); }, { passive: true });
   /* iOS chỉ hiện trạng thái nhấn khi có listener chạm */
   addEventListener('touchstart', function () {}, { passive: true });
   addEventListener('load', function () {
-    if (C.saveData || /2g|3g/.test(C.effectiveType || '')) return;
-    var L = [].map.call(document.querySelectorAll('.last:not([hidden]), .c'), function (a) { return a.href; });
-    setTimeout(function next() { var u = L.shift(); if (u) warm(u).then(next); }, 300);
+    var L = URLS.slice(), l = get(LAST); if (L.indexOf(l) > 0) { L.splice(L.indexOf(l), 1); L.unshift(l); }
+    function old() { if (slim) return; setTimeout(function next() { var u = L.shift(); if (u) warm(u).then(next); }, 300); }
+    if (!('serviceWorker' in navigator)) return old();
+    navigator.serviceWorker.register('sw.js').then(function () { return navigator.serviceWorker.ready; }).then(function (r) { r.active.postMessage({ keep: slim ? [] : L.concat(EXTRA), fresh: ['./'].concat(URLS, 'assets/tim.json') }); }).catch(old);
+    navigator.serviceWorker.addEventListener('message', function () { if (S.open) offline(); });
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
   });
+  addEventListener('pageshow', function (e) { if (e.persisted) draw(); });
+  addEventListener('storage', draw); document.addEventListener('visibilitychange', function () { if (!document.hidden) draw(); });
+  draw();
 })();
 </script>
 <i id="page-ready" hidden></i>
