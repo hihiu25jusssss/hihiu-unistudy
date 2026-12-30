@@ -1,5 +1,7 @@
 {
+ "id": "./",
  "name": "Môn học",
+ "description": "Tự học Toán, Vật lí, Tin học và chuyên ngành Điều khiển – Tự động hoá",
  "short_name": "Môn học",
  "lang": "vi",
  "start_url": "./",
@@ -15,10 +17,31 @@
    "purpose": "any"
   },
   {
+   "src": "assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
    "src": "assets/icon-512.png",
    "sizes": "512x512",
    "type": "image/png",
-   "purpose": "any maskable"
+   "purpose": "any"
+  },
+  {
+   "src": "assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "assets/anh-menu.png",
+   "sizes": "780x1688",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Danh sách môn học"
   }
  ]
 }

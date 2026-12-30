@@ -36,6 +36,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 .l li+li>*::before{content:'';position:absolute;left:16px;right:0;top:0;height:.5px;background:var(--sep)}
 .l .t{flex:1;min-width:0}.l small{display:block;color:var(--tx2);font-size:14px}.l .v{color:var(--tx2);font-variant-numeric:tabular-nums}
 .l .i{width:36px;height:36px;border-radius:10px;font-size:13px}
+.l .go{color:var(--acc);font-weight:600}#app-row{margin-bottom:16px}
 .none{color:var(--tx2);padding:4px 6px}
 dialog{border:0;padding:0;color:inherit;background:var(--bg);width:min(520px,100%);max-width:100%;max-height:88dvh;margin:auto auto 0;border-radius:26px 26px 0 0;overflow:auto}
 dialog::backdrop{background:rgba(0,0,0,.4)}dialog>div{padding:20px 16px calc(24px + env(safe-area-inset-bottom))}
@@ -109,6 +110,7 @@ addEventListener('pageshow',function(e){if(e.persisted)reset()});
 <input id="q" class="hub-item" type="search" placeholder="Tìm bài học trong mọi môn" aria-label="Tìm bài học trong mọi môn" autocomplete="off" enterkeyhint="search">
 <div id="found" hidden></div>
 <div id="home">
+<ul class="l hub-item" id="app-row" hidden><li><button type="button" class="inst"><span class="t">Cài thành ứng dụng<small>Mở từ màn hình chính, học được khi mất mạng</small></span><span class="go">Cài</span></button></li></ul>
 <a class="last hub-item" id="last" hidden><small></small><b></b></a>
 <div id="due"></div>
 <div id="root"></div>
@@ -125,6 +127,9 @@ addEventListener('pageshow',function(e){if(e.persisted)reset()});
 <li><button type="button" id="imp"><span class="t">Nạp tiến độ từ tệp<small>Dùng khi đổi máy hoặc đổi trình duyệt</small></span></button></li></ul>
 <input type="file" id="file" accept=".json,application/json" hidden>
 <p id="msg" role="status">Tiến độ chỉ nằm trong trình duyệt của máy này.</p>
+<h3>Cài thành ứng dụng</h3>
+<ul class="l" id="app-set" hidden><li><button type="button" class="inst"><span class="t">Cài vào máy này</span><span class="go">Cài</span></button></li></ul>
+<p id="app-msg" role="status"></p>
 <h3>Học khi không có mạng</h3>
 <p id="off">Đang kiểm tra…</p>
 <button type="button" class="ok" id="close">Xong</button>
@@ -227,7 +232,7 @@ addEventListener('pageshow',function(e){if(e.persisted)reset()});
     });
     put('ph-theme', v); themeUI();
   });
-  $('gear').onclick = function () { themeUI(); offline(); S.showModal(); };
+  $('gear').onclick = function () { themeUI(); offline(); appUI(); S.showModal(); };
   $('close').onclick = function () { S.close(); };
   S.addEventListener('click', function (e) { if (e.target === S) S.close(); });
   var OURS = /^(mi\d{4}_|ph-|study-|hub_last)/;
@@ -253,6 +258,25 @@ addEventListener('pageshow',function(e){if(e.persisted)reset()});
       draw();
     });
   };
+
+  /* cài thành ứng dụng: Chrome gửi beforeinstallprompt khi cho cài */
+  var ask = null, note = '', UA = navigator.userAgent, app = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  function appUI() {
+    $('app-row').hidden = $('app-set').hidden = !ask || app;
+    $('app-msg').textContent = app ? 'Bạn đang dùng bản đã cài.' : note ? note : ask ? 'Trang sẽ có biểu tượng riêng ở màn hình chính.'
+      : /; wv\)|FBA[NV]|Zalo|Instagram|Line\//.test(UA) ? 'Bạn đang mở trong một ứng dụng khác nên không cài được. Hãy mở link này bằng Chrome.'
+      : /iPhone|iPad/.test(UA) ? 'Trong Safari, bấm Chia sẻ rồi chọn Thêm vào MH chính.'
+      : /Android/.test(UA) ? 'Chrome chưa cho cài. Hãy tắt chế độ ẩn danh, dùng trang này khoảng nửa phút rồi xem lại. Cũng có thể bấm ⋮ của Chrome, chọn Thêm vào màn hình chính, rồi Cài đặt. Nếu đã cài rồi, hãy mở từ biểu tượng Môn học.'
+      : 'Trình duyệt chưa cho cài. Chrome và Edge thường có biểu tượng cài ở thanh địa chỉ.';
+  }
+  addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); ask = e; note = ''; appUI(); });
+  addEventListener('appinstalled', function () { ask = null; note = 'Đã cài. Mở từ biểu tượng Môn học ở màn hình chính.'; appUI(); });
+  document.addEventListener('click', function (e) {
+    if (!ask || !e.target.closest('.inst')) return;
+    var a = ask; ask = null; a.prompt();
+    a.userChoice.then(function (c) { note = c.outcome === 'accepted' ? 'Đang cài, đợi biểu tượng hiện ở màn hình chính.' : 'Bạn vừa hủy cài. Tải lại trang để cài lại.'; appUI(); });
+    appUI();
+  });
 
   /* tải sẵn mọi môn để mở nhanh và học được khi mất mạng */
   var C = navigator.connection || {}, slim = C.saveData || /2g|3g/.test(C.effectiveType || ''), URLS = ALL.map(function (x) { return x.f; });
