@@ -168,27 +168,42 @@ input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:var(
 @media(max-width:600px){.art{padding:18px 16px 20px;border-radius:24px}.sim{padding:14px 12px}.seg button{font-size:13px}}
 @media(max-width:380px){.ansr small{grid-column:1/-1}}
 </style>
-<!-- Mờ dần giữa menu và môn học: trang cũ mờ đi ngay khi chạm, trang mới dựng xong mới hiện dần -->
+<!-- Chuyển động lò xo (response 0.42, damping 0.76) giữa menu và môn học. Trang mới dựng xong mới hiện -->
 <link rel="expect" href="#page-ready" blocking="render">
 <style>
+@supports (transition-timing-function:linear(0,1)){:root{--spr:linear(0,0.0445,0.1503,0.2847,0.4257,0.5591,0.6769,0.7754,0.854,0.9141,0.9579,0.9881,1.0075,1.0188,1.0241,1.0254,1.0241,1.0213,1.0178,1.0143,1.0109,1.008,1.0055,1.0036,1.0021,1.001,1.0003,0.9998,0.9995,0.9994,1);--spring:var(--spr);--sp:var(--spr)}
+#lens,.sk-lens,.ios-seg::before,.seg .th,.sw::after{transition:transform .65s var(--spr)}
+.ios-switch::after{transition:transform .65s var(--spr),width .2s}}
 html.hub-wait body{opacity:0!important}
-#hub-spin{position:fixed;left:50%;top:50%;width:26px;height:26px;margin:-13px;border-radius:50%;border:3px solid rgba(120,120,128,.25);border-top-color:#8e8e93;animation:hub-spin .8s linear infinite}
+#hub-tile{position:fixed;z-index:2147483647;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:23px;display:grid;place-items:center;color:#fff;font:700 28px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;will-change:transform;pointer-events:none}
+#hub-spin{position:fixed;left:50%;top:calc(50% + 78px);width:24px;height:24px;margin:-12px;border-radius:50%;border:3px solid rgba(120,120,128,.25);border-top-color:#8e8e93;animation:hub-spin .8s linear infinite}
 @keyframes hub-spin{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){#lens,.sk-lens,.ios-seg::before,.seg .th,.sw::after,.ios-switch::after{transition:none}}
 </style>
 <script>
-(function(){var R=document.documentElement,K='hub_fade',RM=matchMedia('(prefers-reduced-motion:reduce)').matches,out=null,tm=0,sp=null;
-function reset(){clearTimeout(tm);if(sp){sp.remove();sp=null}if(out){out.cancel();out=null}}
-function show(){if(!R.classList.contains('hub-wait'))return;R.classList.remove('hub-wait');document.body.animate([{opacity:0},{opacity:1}],{duration:300,easing:'ease-out'})}
+(function(){var R=document.documentElement,K='hub_fade',RM=matchMedia('(prefers-reduced-motion:reduce)').matches,out=null,tm=0,sp=null,tile=null,D=650,
+E=window.CSS&&CSS.supports('transition-timing-function','linear(0,1)')?'linear(0,0.0445,0.1503,0.2847,0.4257,0.5591,0.6769,0.7754,0.854,0.9141,0.9579,0.9881,1.0075,1.0188,1.0241,1.0254,1.0241,1.0213,1.0178,1.0143,1.0109,1.008,1.0055,1.0036,1.0021,1.001,1.0003,0.9998,0.9995,0.9994,1)':'cubic-bezier(.3,1.25,.5,1)';
+function reset(){clearTimeout(tm);if(sp){sp.remove();sp=null}if(tile){tile.remove();tile=null}if(out){out.cancel();out=null}}
+/* ô biểu tượng bay từ thẻ ra giữa màn hình; trang mới vẽ tiếp đúng nhịp theo giờ bắt đầu */
+function fly(o,t){tile=document.createElement('div');tile.id='hub-tile';tile.setAttribute('aria-hidden','true');tile.textContent=o.n;tile.style.background=o.b;R.appendChild(tile);
+tile.animate([{transform:'translate('+o.x+'px,'+o.y+'px) scale('+o.s+')'},{transform:'none'}],{duration:430,easing:E,fill:'both'}).currentTime=Date.now()-t}
+function show(){if(!R.classList.contains('hub-wait'))return;R.classList.remove('hub-wait');
+document.body.animate([{opacity:0},{opacity:1}],{duration:240,easing:'ease-out'});
+if(tile){var x=tile;tile=null;x.animate([{transform:'none',opacity:1},{transform:'scale(1.5)',opacity:0}],{duration:180,easing:'ease-out',fill:'forwards'}).onfinish=function(){x.remove()}}
+var L=[].filter.call(document.querySelectorAll('.hub-item,.screen:not(.hid) .in,main.container'),function(e){return e.offsetParent&&e.getBoundingClientRect().top<innerHeight});
+L.forEach(function(e,i){e.animate([{transform:e.matches('.hub-item')?'translateY(26px) scale(.96)':'translateY(22px)'},{transform:'none'}],{duration:D,delay:i*22,easing:E,fill:'backwards'})})}
 /* đợi script của trang dựng xong nội dung; trang có script defer (thư viện từ mạng) thì đã dựng sẵn, không cần đợi */
 window.__hubShow=function(){var g=function(){requestAnimationFrame(function(){requestAnimationFrame(show)});setTimeout(show,400)};document.readyState==='loading'&&!document.querySelector('script[defer]')?addEventListener('DOMContentLoaded',g):g()};
-var t=0;try{t=+sessionStorage.getItem(K);sessionStorage.removeItem(K)}catch(e){}
-if(!RM&&t&&Date.now()-t<2e4){R.classList.add('hub-wait');setTimeout(show,5e3)}
+var f=null;try{f=JSON.parse(sessionStorage.getItem(K));sessionStorage.removeItem(K)}catch(e){}
+if(!RM&&f&&f.t&&Date.now()-f.t<2e4){R.classList.add('hub-wait');if(f.o)fly(f.o,f.t);setTimeout(show,5e3)}
 addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');
 if(!a||out||RM||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target||a.hasAttribute('download')||a.origin!==location.origin||a.pathname===location.pathname)return;
-e.preventDefault();try{sessionStorage.setItem(K,Date.now())}catch(x){}
-setTimeout(function(){location.href=a.href},150);
-out=document.body.animate([{opacity:1},{opacity:0}],{duration:140,easing:'ease-out',fill:'forwards'});
-tm=setTimeout(function(){sp=document.createElement('div');sp.id='hub-spin';R.appendChild(sp);tm=setTimeout(reset,15e3)},500)});
+e.preventDefault();var t=Date.now(),o=null,h=a.getAttribute('href'),c=[].filter.call(document.querySelectorAll('.c'),function(x){return x.getAttribute('href')===h})[0],i=c&&c.querySelector('.i');
+if(i){var r=(a.querySelector('.i')||a).getBoundingClientRect();o={n:i.textContent,b:getComputedStyle(i).backgroundColor,x:r.left+r.width/2-innerWidth/2,y:r.top+r.height/2-innerHeight/2,s:Math.min(r.height,48)/84}}
+try{sessionStorage.setItem(K,JSON.stringify({t:t,o:o}))}catch(x){}
+setTimeout(function(){location.href=a.href},o?210:150);
+out=document.body.animate([{opacity:1},{opacity:0}],{duration:140,easing:'ease-out',fill:'forwards'});if(o)fly(o,t);
+tm=setTimeout(function(){sp=document.createElement('div');sp.id='hub-spin';R.appendChild(sp);tm=setTimeout(reset,15e3)},650)});
 addEventListener('pageshow',function(e){if(e.persisted)reset()});
 })();
 </script>
