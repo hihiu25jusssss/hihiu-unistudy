@@ -1590,6 +1590,11 @@ html:not(.ios-scrolled) .site-header,html:not(.ios-scrolled) .topbar{background:
 .site-header .brand,.topbar .brand,.site-header .nav-link,.spa-nav-select{display:none!important}
 #ios-back{display:inline-flex;align-items:center;gap:.3rem;min-height:44px;padding:0 .5rem;color:var(--sp-brand);font-size:1rem;text-decoration:none;white-space:nowrap}
 #ios-back[hidden]{display:none}
+#all-subjects{display:none;align-items:center;gap:.3rem;min-height:44px;padding:0 .5rem;color:var(--sp-brand);font-size:1rem;text-decoration:none;white-space:nowrap}
+.ios-tabroot #all-subjects{display:inline-flex}
+#all-subjects svg{width:11px;height:19px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#all-subjects:active{opacity:.4}
+@media print{#all-subjects{display:none!important}}
 #ios-back svg{width:11px;height:19px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 #ios-back:active{opacity:.4}
 #ios-title{position:absolute;left:50%;top:50%;transform:translate(-50%,-30%);opacity:0;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-size:1rem;transition:opacity .22s,transform .3s var(--ease);pointer-events:none}
@@ -1982,7 +1987,7 @@ main.container{padding-left:26px;padding-right:26px}
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <a id="ios-back" href="#" hidden><svg viewBox="0 0 11 19" aria-hidden="true"><path d="M9.500 1.500l-8 8 8 8"/></svg><span></span></a><span id="ios-title"></span>
+      <a id="all-subjects" href="./"><svg viewBox="0 0 11 19" aria-hidden="true"><path d="M9.500 1.500l-8 8 8 8"/></svg><span>Môn học</span></a><a id="ios-back" href="#" hidden><svg viewBox="0 0 11 19" aria-hidden="true"><path d="M9.500 1.500l-8 8 8 8"/></svg><span></span></a><span id="ios-title"></span>
       <div style="display:flex;align-items:center;gap:0.5rem;">
         <button id="menu-toggle" class="icon-btn menu-toggle-btn" type="button" aria-label="Mở mục lục bài học" style="display:none;">☰</button>
         <a href="#lessons" class="brand">

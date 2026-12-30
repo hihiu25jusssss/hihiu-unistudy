@@ -26,7 +26,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{border:0;backgrou
 .bi .tt{text-align:center;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transform:translateY(6px);transition:.25s var(--ez)}
 .bar.on .tt{opacity:1;transform:none}
 .back{color:var(--acc);display:flex;align-items:center;gap:3px;height:44px;font-size:17px;white-space:nowrap;transition:opacity .15s}.back:active{opacity:.4}
-.back svg{width:12px;height:20px}.bi .r{justify-self:end}
+.back svg{width:12px;height:20px}a.back svg{flex:none}.bi .r{justify-self:end}
 .pr{position:absolute;left:0;bottom:0;height:2px;background:var(--acc);width:0}
 .scr{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:calc(48px + env(safe-area-inset-top)) 0 calc(120px + env(safe-area-inset-bottom))}
 .in{max-width:760px;margin:0 auto;padding:0 16px}
@@ -387,10 +387,10 @@ function ask(t,m,ok,fn){const d=el('dialog','alert',`<h2>${t}</h2><p>${m}</p><di
 const stage=$('#stage'),stacks={};let tab='',busy=false,guard=false;
 const stack=()=>stacks[tab]||[],top=()=>stack().at(-1);
 function mk(o){const s=el('section','screen'),t=txt(o.title);s.setAttribute('aria-label',t);
- s.innerHTML=`<div class="bar"><div class="bi"><div>${o.back?`<button class="back" aria-label="Quay lại ${o.back}">${BK}<span>${o.back}</span></button>`:''}</div><div class="tt"></div><div class="r"></div></div>${o.prog?'<div class="pr"></div>':''}</div><div class="scr" tabindex="-1"><div class="in"></div></div>`;
+ s.innerHTML=`<div class="bar"><div class="bi"><div>${o.back?`<button class="back" aria-label="Quay lại ${o.back}">${BK}<span>${o.back}</span></button>`:`<a class="back" href="./" style="text-decoration:none">${BK}<span>Môn học</span></a>`}</div><div class="tt"></div><div class="r"></div></div>${o.prog?'<div class="pr"></div>':''}</div><div class="scr" tabindex="-1"><div class="in"></div></div>`;
  $('.tt',s).textContent=t;const scr=$('.scr',s),bar=$('.bar',s),pr=$('.pr',s);Object.assign(s,{opt:o,inn:$('.in',s),scr,right:$('.r',s),sims:[],later:[]});
  scr.addEventListener('scroll',()=>{bar.classList.toggle('on',scr.scrollTop>38);if(pr)pr.style.width=Math.min(100,scr.scrollTop/Math.max(1,scr.scrollHeight-scr.clientHeight)*100)+'%'},{passive:true});
- const b=$('.back',s);if(b)b.onclick=back;stage.append(s);fill(s);return s}
+ const b=$('button.back',s);if(b)b.onclick=back;stage.append(s);fill(s);return s}
 function fill(s){s.sims.forEach(x=>x.stop());s.sims=[];s.later=[];s.lazy=false;s.opt.body(s.inn,s);s.lazy||math(s.inn)}
 const flush=s=>{while(s.later.length)s.later.shift()()};
 const drain=s=>{(function f(){if(!s.isConnected||!s.later.length)return;s.later.shift()();setTimeout(f,0)})()};
