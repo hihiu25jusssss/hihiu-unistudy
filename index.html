@@ -10,7 +10,7 @@
 <title>Tài liệu học tập</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
-<meta name="description" content="Tự học 11 học phần: Toán, Vật lí, Tin học và chuyên ngành Điều khiển – Tự động hoá.">
+<meta name="description" content="Tự học 12 học phần: Toán, Vật lí, Tin học, Triết học và chuyên ngành Điều khiển – Tự động hoá.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235856d6'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-size='17' font-weight='800' fill='white'%3E∫%3C/text%3E%3C/svg%3E">
 <script>
 /* Link cũ của Giải tích 1 trỏ vào trang này kèm #..., chuyển tiếp để không hỏng */
@@ -123,7 +123,7 @@ addEventListener('pageshow',function(e){if(e.persisted)reset()});
 <h3>Giao diện của mọi môn</h3>
 <div class="sg" id="theme"><button type="button" data-v="">Tự động</button><button type="button" data-v="light">Sáng</button><button type="button" data-v="dark">Tối</button></div>
 <h3>Tiến độ của mọi môn</h3>
-<ul class="l"><li><button type="button" id="exp"><span class="t">Lưu tiến độ ra tệp<small>Một tệp cho cả 11 môn</small></span></button></li>
+<ul class="l"><li><button type="button" id="exp"><span class="t">Lưu tiến độ ra tệp<small>Một tệp cho cả 12 môn</small></span></button></li>
 <li><button type="button" id="imp"><span class="t">Nạp tiến độ từ tệp<small>Dùng khi đổi máy hoặc đổi trình duyệt</small></span></button></li></ul>
 <input type="file" id="file" accept=".json,application/json" hidden>
 <p id="msg" role="status">Tiến độ chỉ nằm trong trình duyệt của máy này.</p>
@@ -153,6 +153,9 @@ addEventListener('pageshow',function(e){if(e.persisted)reset()});
     ]],
     ['Tin học', [
       { f: 'tin-hoc-dai-cuong-it1014.html', t: 'Tin học đại cương', c: 'IT1014', i: 'IT', k: 'study-it1014', n: 47, b: '#0a6e5c', s: 'h' }
+    ]],
+    ['Lý luận chính trị', [
+      { f: 'triet-hoc-mac-lenin-ssh1111.html', t: 'Triết học Mác – Lênin', c: 'SSH1111', i: 'TH', k: 'study-ssh1111', n: 45, b: '#7a4a12', s: 'h' }
     ]],
     ['Chuyên ngành', [
       { f: 'EE3140_May_dien_1.html', t: 'Máy điện 1', c: 'EE3140', i: 'MĐ1', k: 'study-ee3140', n: 60, b: '#b93d0a', s: 'h' },
@@ -285,7 +288,7 @@ addEventListener('pageshow',function(e){if(e.persisted)reset()});
     if (!window.caches) { $('off').textContent = 'Trình duyệt này không hỗ trợ. Trang vẫn dùng được khi có mạng.'; return; }
     caches.open('mon-hoc').then(function (c) { return Promise.all(URLS.concat(EXTRA).map(function (u) { return c.match(u); })); }).then(function (a) {
       var n = a.slice(0, URLS.length).filter(Boolean).length;
-      $('off').textContent = a.every(Boolean) ? 'Đã tải đủ 11 môn, mở được khi không có mạng.' : 'Đã tải ' + n + '/' + URLS.length + ' môn. ' + (slim ? 'Đang dùng mạng chậm hoặc tiết kiệm dữ liệu nên chỉ tải môn bạn mở.' : 'Phần còn lại đang tải, để trang này mở thêm một lát.');
+      $('off').textContent = a.every(Boolean) ? 'Đã tải đủ 12 môn, mở được khi không có mạng.' : 'Đã tải ' + n + '/' + URLS.length + ' môn. ' + (slim ? 'Đang dùng mạng chậm hoặc tiết kiệm dữ liệu nên chỉ tải môn bạn mở.' : 'Phần còn lại đang tải, để trang này mở thêm một lát.');
     }).catch(function () {});
   }
   var got = {};

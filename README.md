@@ -1,11 +1,11 @@
 # Tài liệu học tập
 
-Một web cho 11 học phần: https://hihiu25jusssss.github.io/hihiu-unistudy/
+Một web cho 12 học phần: https://hihiu25jusssss.github.io/hihiu-unistudy/
 
 - `index.html`: menu chung, tìm bài, thẻ cần ôn, sao lưu tiến độ.
 - Mỗi học phần là một file HTML ở thư mục gốc.
 - `assets/`: MathJax, KaTeX, phông chữ, ảnh dùng chung, và `tim.json` (danh sách bài cho ô tìm kiếm).
-- `assets/diem-luu.js`: phần Điểm lưu dùng chung cho Vật lí, Tin học và Chuyên ngành (các môn Toán có sẵn trong file). File trong `assets/` được giữ lâu trên máy người học, nên khi sửa hãy đổi tên file.
+- `assets/diem-luu.js`: phần Điểm lưu dùng chung cho Vật lí, Tin học, Triết học và Chuyên ngành (các môn Toán có sẵn trong file). File trong `assets/` được giữ lâu trên máy người học, nên khi sửa hãy đổi tên file.
 - `sw.js`: lưu trang vào máy để mở nhanh và học khi không có mạng. Sau khi cập nhật một file, máy đã từng mở web sẽ nhận bản mới ở lần mở kế tiếp.
 - `chuyen-nganh/`: chỉ còn trang chuyển hướng cho link cũ.
 
