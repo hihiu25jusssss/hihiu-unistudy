@@ -112,6 +112,8 @@
   /* ---- cỡ chữ, tập trung ---- */
   var Z = [.9, 1, 1.12, 1.25, 1.4];
   function fit() { var z = Z[cfg().z == null ? 1 : cfg().z] || 1, c = cur(); if (c) $$(':scope > *', c.root).forEach(function (e) { e.style.zoom = z === 1 ? '' : z; }); }
+  /* khung cuộn ngang (công thức dài, bảng, hình rộng) phải tới được bằng bàn phím; chờ công thức dựng xong mới đo được */
+  function keyScroll() { var c = cur(); if (c) $$('.m.d,.tw,figure,mjx-container,.katex-display,.table-wrap,pre', c.root).forEach(function (e) { if (e.tabIndex < 0 && e.scrollWidth > e.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(e).overflowX)) e.tabIndex = 0; }); }
   function focus(on) { D.documentElement.classList.toggle('bh-focus', on); pill(); if (on) pill('Thoát tập trung', function () { focus(false); }); }
   var P = null; function pill(t, f) { if (P) { P.remove(); P = null; } if (!t) return; P = el('button', 'bh-pill', esc(t)); P.type = 'button'; P.onclick = function () { pill(); f(); }; if (D.documentElement.dataset.t === 'dark' || getComputedStyle(D.documentElement).colorScheme === 'dark') P.style.setProperty('--bh-on', '#000'); D.body.appendChild(P); }
 
@@ -173,7 +175,7 @@
   function sync() {
     var c = cur(), same = c && now && c.id === now.id && c.root === now.root; if (same || (!c && !now)) { if (c && !app && !c.root.querySelector('.bh-cr')) { crumb(c); fit(); } return; }
     unpop(); if (P && !D.documentElement.classList.contains('bh-focus')) pill(); if (!c) { now = null; focus(false); copyMode(false); button(null); if (HL) HL.clear(); return; }
-    now = c; button(c); crumb(c); fit(); var p = (K.pos()[X.id] || { l: {} }).l || {}, w = p[c.id], auto = false; try { auto = sessionStorage.getItem('hub_resume') === X.id; sessionStorage.removeItem('hub_resume'); } catch (e) {}
+    now = c; button(c); crumb(c); fit(); setTimeout(keyScroll, 1200); setTimeout(keyScroll, 5000); var p = (K.pos()[X.id] || { l: {} }).l || {}, w = p[c.id], auto = false; try { auto = sessionStorage.getItem('hub_resume') === X.id; sessionStorage.removeItem('hub_resume'); } catch (e) {}
     [300, 1500, 4000].forEach(function (t) { setTimeout(function () { if (now === c) paint(); }, t); });
     if (w && w.y > 3 && w.y < 97 && !/\//.test(location.hash)) { if (auto) { var go = function () { if (now === c && !c.moved) jump(c, w); }; addEventListener('pointerdown', function () { c.moved = 1; }, { once: true }); addEventListener('wheel', function () { c.moved = 1; }, { once: true, passive: true }); [60, 400, 1200].forEach(function (t) { setTimeout(go, t); }); } else if (c.sc.scrollTop < 240) { pill('Tới chỗ đang đọc dở', function () { jump(c, w); }); setTimeout(function () { if (now === c && !D.documentElement.classList.contains('bh-focus')) pill(); }, 9000); } }
     var pc = K.pos()[X.id] || { l: {} }; K.setPos(X.id, { id: c.id, t: c.t, h: c.h, at: Date.now(), y: w ? w.y : 0, l: pc.l || {} });

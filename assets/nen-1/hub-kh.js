@@ -65,7 +65,7 @@ HUB.kh = (function () {
   function banner(p, ST) { var m = missed(p, ST); return m.length ? '<div class="b" style="margin-bottom:12px"><b>Còn ' + m.length + ' việc của những ngày trước</b><p class="mu">Chia lại lịch sẽ xếp phần này vào các ngày còn lại. Bài đã xong không bị mất.</p><button type="button" class="sb sm" data-re>Chia lại lịch</button></div>' : ''; }
   var box = null;
   function today(e) {
-    box = e; var p = H.plan(), ST = {}; if (!p.days) { e.innerHTML = H.empty('Chưa có kế hoạch', 'Chọn môn, ngày thi và số phút mỗi ngày. Trang sẽ chia việc từng ngày từ phần bạn chưa học.', '<a class="ok sm" href="#/ke-hoach/thiet-lap">Lập kế hoạch</a>'); return; }
+    box = e; var p = H.plan(), ST = {}; if (!p.days) { e.innerHTML = H.noPlan(); return; }
     var a = p.days[K.today()] || []; e.innerHTML = banner(p, ST) + (a.length ? list(a, p, ST) : '<div class="b mu">Hôm nay là ngày nghỉ hoặc không còn việc nào trong kế hoạch.</div>'); H.math(e);
   }
   function tick(b) {

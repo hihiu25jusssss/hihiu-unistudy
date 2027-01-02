@@ -37,11 +37,18 @@
  ],
  "screenshots": [
   {
-   "src": "assets/anh-menu-2.png",
+   "src": "assets/anh-trang-chu-1.png",
    "sizes": "780x1688",
    "type": "image/png",
    "form_factor": "narrow",
-   "label": "Danh sách môn học"
+   "label": "Trang chủ"
+  },
+  {
+   "src": "assets/anh-trang-chu-rong-1.png",
+   "sizes": "1280x800",
+   "type": "image/png",
+   "form_factor": "wide",
+   "label": "Trang chủ trên máy tính"
   }
  ]
 }

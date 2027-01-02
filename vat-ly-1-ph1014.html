@@ -400,7 +400,7 @@ const CC=['#5c5c62','#5856d6','#0068d6','#0e7c93','#1f8a3b','#b25000','#8944ab',
 const svg=(v,p,w,c)=>`<svg${c?` class="${c}"`:''} viewBox="${v}" aria-hidden="true"><path d="${p}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const CH=svg('0 0 8 13','M1.2 1l5.3 5.5L1.2 12',2,'chev'),TK=svg('0 0 14 14','M2.5 7.5l3 3 6-7',2.4),BK=svg('0 0 12 20','M10 2L2 10l8 8',2.6);
 const shuf=a=>{a=a.slice();for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const vib=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
+const vib=()=>{try{navigator.vibrate&&(navigator.userActivation||{hasBeenActive:1}).hasBeenActive&&navigator.vibrate(8)}catch(e){}};
 const txt=h=>el('div','',h).textContent,cname=i=>D.chapters[i].replace(/ \(.*/,''),csub=i=>(D.chapters[i].match(/\((.*)\)/)||[])[1]||'';
 const day=n=>{const d=new Date();d.setDate(d.getDate()+(n||0));return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)};
 const gap=(p,h)=>p.append(Object.assign(el('div'),{style:`height:${h}px`}));

@@ -330,7 +330,7 @@ const TK='<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7"
 const BK='<svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2L2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const LV=['','Dễ','Vừa','Khó','Thử thách'];
 const shuf=a=>{a=a.slice();for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const vib=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
+const vib=()=>{try{navigator.vibrate&&(navigator.userActivation||{hasBeenActive:1}).hasBeenActive&&navigator.vibrate(8)}catch(e){}};
 
 /* giao diện sáng/tối */
 const mq=matchMedia('(prefers-color-scheme:dark)');

@@ -58,6 +58,7 @@ window.HUB = (function () {
   function wrongEx(x, st, m) { return m[x.id].ex.filter(function (e) { return st.ex[e.i] === 0; }); }
 
   /* ---- Trang chủ ---- */
+  function noPlan() { return empty('Chưa có kế hoạch', 'Chọn môn, ngày thi và số phút mỗi ngày. Trang sẽ chia việc từng ngày từ phần bạn chưa học.', '<a class="ok sm" href="#/ke-hoach/thiet-lap">Lập kế hoạch</a>'); }
   function home() {
     var P = K.pos(), T = K.today(), ids = Object.keys(P).filter(function (i) { return K.BY[i]; }).sort(function (a, b) { return P[b].at - P[a].at; }), S = {}, n = 0, tot = 0, ok = 0, due = [], wr = [], nd = 0, nw = 0;
     K.MON.forEach(function (x) { K.track(x); var s = S[x.id] = K.state(x), d = K.doneN(x, s), q = K.dueIds(x, s).length, w = 0; x.dn = d; n += d; tot += x.n; for (var i in s.ex) s.ex[i] ? ok++ : w++; w += K.wrongQ(x, s).length; if (q) { due.push([x, q]); nd += q; } if (w) { wr.push([x, w]); nw += w; } });
@@ -66,12 +67,12 @@ window.HUB = (function () {
     else if (old) c = '<a class="last hub-item" href="' + old.f + '"><span class="t"><small>Học tiếp, đã xong ' + old.dn + '/' + old.n + ' bài</small><b>' + old.t + '</b></span>' + CH + '</a>';
     else c = '<a class="last hub-item" href="#/mon"><span class="t"><small>Chưa có bài nào đang học</small><b>Chọn môn để bắt đầu</b></span>' + CH + '</a>';
     var st = K.streak(), sec = K.secs(), day = K.log().d[T] || {}, E = exams().slice(0, 4), F = K.marks().mon, fav = K.MON.filter(function (x) { return F[x.id]; }), rec = ids.map(function (i) { return K.BY[i]; }).filter(function (x) { return fav.indexOf(x) < 0; }), mine = fav.concat(rec, K.MON.filter(function (x) { return x.dn && fav.indexOf(x) < 0 && rec.indexOf(x) < 0; })).slice(0, 4);
-    V.innerHTML = head('Hôm nay', date(T, 1)) + '<div id="inst" class="np"></div>' + c +
+    V.innerHTML = head('Hôm nay', date(T, 1)) + c +
       '<h2 class="sr">Tổng quan</h2><div class="kp hub-item" style="margin-top:12px"><div><b>' + n + '<small>/' + tot + '</small></b><span>bài đã xong, ' + pct(n, tot) + '%</span></div><div><b>' + ok + '</b><span>bài tập đúng</span></div><div><b>' + (sec >= 3600 ? (sec / 3600).toFixed(1).replace('.', ',') + '<small> giờ</small>' : Math.round(sec / 60) + '<small> phút</small>') + '</b><span>đã học</span></div><div><b>' + st + '<small> ngày</small></b><span>' + (st ? 'học liên tục' : 'chuỗi ngày học') + '</span></div></div>' +
-      '<div class="two"><div><div class="h2"><h2>Nhiệm vụ hôm nay</h2><a href="#/ke-hoach">Kế hoạch</a></div><div id="td"><div class="sk">Đang mở kế hoạch…</div></div></div>' +
+      '<div class="two"><div><div class="h2"><h2>Nhiệm vụ hôm nay</h2><a href="#/ke-hoach">Kế hoạch</a></div><div id="td">' + (plan().days ? '<div class="sk">Đang mở kế hoạch…</div>' : noPlan()) + '</div></div>' +
       '<div><div class="h2"><h2>Cần ôn</h2><a href="#/on-tap">Ôn tập</a></div>' + (nd || nw ? '<ul class="l">' + (nd ? row('#/the', 'Thẻ đến hạn', due.slice(0, 3).map(function (a) { return a[0].t + ' (' + a[1] + ')'; }).join(', ') + (due.length > 3 ? '…' : ''), nd) : '') + (nw ? row('#/on-tap/sai', 'Bài đang làm sai', wr.slice(0, 3).map(function (a) { return a[0].t + ' (' + a[1] + ')'; }).join(', ') + (wr.length > 3 ? '…' : ''), nw) : '') + '</ul>' : '<div class="b mu">Hôm nay không có thẻ đến hạn và không có bài nào đang sai.</div>') +
       '<div class="h2"><h2>Lịch thi</h2><a href="#/ke-hoach/thiet-lap">' + (E.length ? 'Sửa' : 'Đặt ngày thi') + '</a></div>' + (E.length ? '<ul class="l">' + E.map(function (a) { return row('#/ke-hoach', a[0].t, date(a[1], 1), inDays(left(a[1])), a[0]); }).join('') + '</ul>' : '<div class="b mu">Chưa có ngày thi nào. Đặt ngày thi để trang chia lịch học giúp bạn.</div>') + '</div></div>' +
-      (mine.length ? '<div class="h2"><h2>' + (fav.length ? 'Yêu thích và gần đây' : 'Học gần đây') + '</h2><a href="#/mon">Tất cả môn</a></div><ul class="grid">' + mine.map(card).join('') + '</ul>' : '<h2>Môn học</h2><ul class="grid">' + K.MON.map(card).join('') + '</ul>');
+      (mine.length ? '<div class="h2"><h2>' + (fav.length ? 'Yêu thích và gần đây' : 'Học gần đây') + '</h2><a href="#/mon">Tất cả môn</a></div><ul class="grid">' + mine.map(card).join('') + '</ul>' : '<h2>Môn học</h2><ul class="grid">' + K.MON.map(card).join('') + '</ul>') + '<div id="inst" class="np"></div>';
     instRow();
     Promise.all([muc(), part('kh')]).then(function () { if (route().p === '' && $('#td')) HUB.kh.today($('#td')); }, function () { var t = $('#td'); if (t) t.innerHTML = '<div class="b mu">Chưa tải được kế hoạch. Kiểm tra mạng rồi mở lại trang.</div>'; });
   }
@@ -128,7 +129,7 @@ window.HUB = (function () {
       : /Android/.test(UA) ? 'Chrome chưa cho cài. Hãy tắt chế độ ẩn danh, dùng trang này khoảng nửa phút rồi xem lại. Cũng có thể bấm ⋮ của Chrome, chọn Thêm vào màn hình chính, rồi Cài đặt. Nếu đã cài rồi, hãy mở từ biểu tượng Tài liệu học tập.'
       : 'Trình duyệt chưa cho cài. Chrome và Edge thường có biểu tượng cài ở thanh địa chỉ.';
   }
-  function instRow() { var e = $('#inst'); if (e) e.innerHTML = ask && !app ? '<ul class="l" style="margin-bottom:12px"><li><button type="button" class="r inst"><span class="t">Cài thành ứng dụng<small>Mở từ màn hình chính, học được khi mất mạng</small></span><span class="go">Cài</span></button></li></ul>' : ''; var m = $('#app-msg'); if (m) { m.textContent = instMsg(); $('#app-btn').hidden = !ask || app; } }
+  function instRow() { var e = $('#inst'); if (e) e.innerHTML = ask && !app ? '<ul class="l" style="margin-top:24px"><li><button type="button" class="r inst"><span class="t">Cài thành ứng dụng<small>Mở từ màn hình chính, học được khi mất mạng</small></span><span class="go">Cài</span></button></li></ul>' : ''; var m = $('#app-msg'); if (m) { m.textContent = instMsg(); $('#app-btn').hidden = !ask || app; } }
   addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); ask = e; note = ''; instRow(); });
   addEventListener('appinstalled', function () { ask = null; note = 'Đã cài. Mở từ biểu tượng Tài liệu học tập ở màn hình chính.'; instRow(); });
   D.addEventListener('click', function (e) { if (!ask || !e.target.closest('.inst')) return; var a = ask; ask = null; a.prompt(); a.userChoice.then(function (c) { note = c.outcome === 'accepted' ? 'Đang cài, đợi biểu tượng hiện ở màn hình chính.' : 'Bạn vừa hủy cài. Tải lại trang để cài lại.'; instRow(); }); instRow(); });
@@ -157,6 +158,6 @@ window.HUB = (function () {
   addEventListener('pageshow', function (e) { if (e.persisted) { var r = route(); if (!r.p || r.p === 'mon') refresh(); else if (!/^(thi|the)$/.test(r.p)) show(true); } });
   D.addEventListener('visibilitychange', function () { var r = route(); if (!D.hidden && (!r.p || r.p === 'mon') && !$('dialog[open]')) refresh(); });
 
-  Object.assign(H, { K: K, L: L, V: V, esc: esc, N: N, $: $, $$: $$, get: get, muc: muc, math: math, part: part, script: script, ic: ic, star: star, row: row, empty: empty, dur: dur, pct: pct, date: date, head: head, opts: opts, seg: seg, url: url, toast: toast, sheet: sheet, sure: sure, plan: plan, exams: exams, left: left, inDays: inDays, wrongEx: wrongEx, CH: CH, TICK: TICK, instMsg: instMsg, instRow: instRow, keepList: keep, off: off, sync: sync, slim: slim, refresh: refresh, show: show, route: route, BASE: BASE, start: function () { K.seed(); show(); } });
+  Object.assign(H, { K: K, L: L, V: V, esc: esc, N: N, $: $, $$: $$, get: get, muc: muc, math: math, part: part, script: script, ic: ic, star: star, row: row, empty: empty, noPlan: noPlan, dur: dur, pct: pct, date: date, head: head, opts: opts, seg: seg, url: url, toast: toast, sheet: sheet, sure: sure, plan: plan, exams: exams, left: left, inDays: inDays, wrongEx: wrongEx, CH: CH, TICK: TICK, instMsg: instMsg, instRow: instRow, keepList: keep, off: off, sync: sync, slim: slim, refresh: refresh, show: show, route: route, BASE: BASE, start: function () { K.seed(); show(); } });
   return H;
 })();
