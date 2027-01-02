@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <title>Xác suất thống kê (MI2034)</title>
+  <script defer src="assets/nen-1/lich.js"></script>
+<title>Xác suất thống kê (MI2034)</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
   <meta name="description" content="Tự học Xác suất thống kê (MI2034): 15 bài học, 57 bài tập tự soạn có lời giải, 4 đề tự soạn.">
@@ -25,14 +26,15 @@
       }
     };
   </script>
-  <link rel="preload" as="script" href="assets/mathjax/tex-mml-chtml.js">
   <script>
-    /* Hiện chữ trước, nạp thư viện công thức ngay sau lần vẽ đầu tiên */
+    /* Bộ vẽ công thức nặng: mở thẳng vào bài thì nạp ngay, còn ở màn hình chính (không có công thức) thì đợi lúc rảnh hoặc cú chạm đầu tiên */
     addEventListener('DOMContentLoaded', function () {
+      var on = false, EV = ['pointerdown', 'keydown', 'hashchange'];
       function add(src, bad) { var s = document.createElement('script'); s.src = src; s.onerror = bad; document.head.appendChild(s); }
-      requestAnimationFrame(function () { setTimeout(function () {
-        add('assets/mathjax/tex-mml-chtml.js', function () { add('https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js'); });
-      }, 0); });
+      function go() { if (on) return; on = true; EV.forEach(function (e) { removeEventListener(e, go, true); }); add('assets/mathjax/tex-mml-chtml.js', function () { add('https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js'); }); }
+      if (/^#(lesson|exam)/.test(location.hash)) return requestAnimationFrame(function () { setTimeout(go, 0); });
+      EV.forEach(function (e) { addEventListener(e, go, true); });
+      addEventListener('load', function () { setTimeout(function () { window.requestIdleCallback ? requestIdleCallback(go) : go(); }, 4000); });
     });
   </script>
   <style>
@@ -1825,7 +1827,7 @@ ul.sp-list{list-style:none;margin:0;padding:0;background:var(--surface);border-r
 .fc-f{grid-area:1/1;min-width:0;min-height:min(340px,46vh);display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:1rem;text-align:center;padding:1.2rem 1.1rem;border-radius:22px;background:var(--surface);box-shadow:0 6px 24px rgba(0,0,0,.08);backface-visibility:hidden;-webkit-backface-visibility:hidden}.fc-b{transform:rotateY(180deg)}
 .fc-f small{color:var(--text-muted);font-size:.8rem}.fc-m{font-size:1.18rem;font-weight:600;line-height:1.55;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:.3rem 0}.fc-w{margin:0;font-size:.95rem;line-height:1.5;color:var(--text-secondary)}
 .fc-t{position:absolute;top:14px;padding:.3rem .7rem;border-radius:10px;font-style:normal;font-weight:700;color:#fff;pointer-events:none}.fc-t.no{right:14px;background:var(--no-fill);opacity:var(--no,0)}.fc-t.ok{left:14px;background:var(--ok-fill);opacity:var(--ok,0)}
-.fc-act{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:.7rem;margin:1rem 0}.fc-act .no{background:var(--no-fill)}.fc-act .ok{background:var(--ok-fill)}.fc-act .no2{background:var(--fill);color:var(--sp-brand)}.fc-go{display:inline-flex;align-items:center;text-decoration:none;background:var(--fill)}.fc-due{margin:0 0 1rem}
+.fc-act{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:.7rem;margin:1rem 0}.fc-act .no{background:var(--no-fill)}.fc-act .ok{background:var(--ok-fill)}.fc-act:has([data-g]){gap:.45rem}.fc-act [data-g]{display:grid;justify-items:center;padding-inline:4px;color:var(--on-tint)}.fc-act [data-g] small{font-size:12px;font-weight:500;opacity:1}.fc-act .so{background:var(--sk-orange)}.fc-act .no2{background:var(--fill);color:var(--sp-brand)}.fc-go{display:inline-flex;align-items:center;text-decoration:none;background:var(--fill)}.fc-due{margin:0 0 1rem}
 .tryit{margin:.6rem 0}.tryit>summary{cursor:pointer;color:var(--sp-brand);font-weight:600;padding:.55rem 0;list-style:none}.tryit>summary::-webkit-details-marker{display:none}
 .content-section h3{font-size:1.02rem;margin:1.3rem 0 .4rem}
 .kt{max-width:440px;margin:0 auto}.kt svg{width:100%;height:auto;display:block;overflow:hidden;border-radius:14px;background:var(--inset)}
@@ -2004,6 +2006,8 @@ tm=setTimeout(function(){sp=document.createElement('div');sp.id='hub-spin';R.app
 addEventListener('pageshow',function(e){if(e.persisted)reset()});
 })();
 </script>
+<style>.widget-controls label{flex-wrap:wrap;max-width:100%;min-width:0}.widget-controls select{max-width:100%;min-width:0;text-overflow:ellipsis}.widget-controls input[type=range]{min-width:0;flex:1 1 110px}</style>
+<style>#next-cta:empty{min-height:157px}</style>
 </head>
 <body>
   <header class="site-header">
@@ -2272,8 +2276,10 @@ window.G2FC = (function () {
   function due() { var s = all(), t = iso(); return C.filter(function (c) { return s[c.id] && s[c.id].due <= t; }); }
   function mark(id, ok) {
     var s = all(), o = s[id], t = iso();
-    if (!ok) s[id] = { lv: 0, due: iso(1) };
-    else { if (o && o.due > t) return; var lv = o ? o.lv : 0; s[id] = { lv: Math.min(lv + 1, IV.length), due: iso(IV[Math.min(lv, IV.length - 1)]) }; }
+    if (ok && o && o.due > t) return;
+    if (window.LICH) s[id] = LICH.plan('m', o, 'mi2034')[ok].v;
+    else if (!ok) s[id] = { lv: 0, due: iso(1) };
+    else { var lv = o ? o.lv : 0; s[id] = { lv: Math.min(lv + 1, IV.length), due: iso(IV[Math.min(lv, IV.length - 1)]) }; }
     try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
   }
   function mix(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
@@ -2303,7 +2309,7 @@ window.G2FC = (function () {
       '<div class="fc-k" role="group" aria-label="Loại thẻ">' + [['', 'Tất cả']].concat(Object.keys(KN).map(function (x) { return [x, KN[x]]; })).map(function (x) { return '<button type="button" class="sp-btn' + (x[0] === kind ? ' on' : '') + '" aria-pressed="' + (x[0] === kind) + '" data-fc-kind="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>' +
       '<div class="fc-n"><div><b>' + r.due.length + '</b>đến hạn</div><div><b>' + r.fresh.length + '</b>thẻ mới</div><div><b>' + r.rest.length + '</b>đang nhớ</div></div>' +
       (t ? '<button type="button" class="ios-cta" data-fc-start><small>' + (n ? 'Đến hạn trước, rồi tới thẻ mới' : 'Không có thẻ đến hạn, ôn thêm nếu muốn') + '</small><span>Bắt đầu ' + k + ' thẻ</span></button>' : '<p class="ios-foot">' + (scope === 'due' ? 'Hôm nay không có thẻ nào đến hạn.' : 'Không có thẻ nào trong phạm vi này.') + '</p>') +
-      '</section><p class="ios-foot">Tự nói đáp án rồi mới lật. Thẻ bạn thuộc quay lại thưa dần: 1, 3, 7, 16, 35, 90 ngày. Nên học phần Hiểu của bài trước khi học thẻ.</p>';
+      '</section><p class="ios-foot">Tự nói đáp án rồi mới lật. Thẻ bạn nhớ sẽ quay lại thưa dần, lịch tính riêng cho từng thẻ. Nên học phần Hiểu của bài trước khi học thẻ.</p>';
   }
   function card() {
     flipped = false;
@@ -2320,11 +2326,11 @@ window.G2FC = (function () {
     var el = root.querySelector('.fc'), f = el.querySelectorAll('.fc-f'); el.classList.toggle('on', flipped);
     f[0].setAttribute('aria-hidden', flipped); f[0].inert = flipped; f[1].setAttribute('aria-hidden', !flipped); f[1].inert = !flipped;
     if (flipped && !root.querySelector('[data-fc-no]')) {
-      root.querySelector('.fc-act').innerHTML = '<button type="button" class="ios-cta no" data-fc-no>Chưa thuộc</button><button type="button" class="ios-cta ok" data-fc-ok>Đã thuộc</button>';
+      root.querySelector('.fc-act').innerHTML = ['Quên', 'Khó', 'Nhớ', 'Dễ'].map(function (t, g) { var c = all()[run.q[0].id], w = !window.LICH ? '' : g && c && c.due > iso() ? 'giữ lịch' : g ? LICH.plan('m', c, 'mi2034')[g].t : 'lát nữa'; return '<button type="button" class="ios-cta ' + (g ? g > 1 ? 'ok' : 'so' : 'no') + '" ' + (g ? 'data-fc-ok' : 'data-fc-no') + ' data-g="' + g + '"><span>' + t + '</span><small>' + w + '</small></button>'; }).join('');
       root.querySelector('.fc-act').setAttribute('aria-live', 'polite');
     }
   }
-  function answer(ok) {
+  function answer(ok) { /* 0 Quên, 1 Khó, 2 Nhớ, 3 Dễ */
     if (!root.querySelector('[data-fc-no]')) return;
     var c = run.q.shift(), el = root.querySelector('.fc');
     mark(c.id, ok);
@@ -2357,7 +2363,7 @@ window.G2FC = (function () {
     });
     function up(e) {
       if (x0 === null) return; x0 = null;
-      if (moved && flipped && e.type === 'pointerup' && Math.abs(dx) > 90) return answer(dx > 0);
+      if (moved && flipped && e.type === 'pointerup' && Math.abs(dx) > 90) return answer(dx > 0 ? 2 : 0);
       if (moved) { el.style.transition = ''; el.style.transform = ''; el.style.setProperty('--no', 0); el.style.setProperty('--ok', 0); setTimeout(function () { moved = false; }, 0); }
     }
     el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
@@ -2365,14 +2371,14 @@ window.G2FC = (function () {
   }
   document.addEventListener('click', function (e) {
     var b = root && e.target.closest && e.target.closest('#fc-root button'); if (!b) return; var d = b.dataset;
-    if ('fcStart' in d) start(); else if ('fcQuit' in d) setup(); else if ('fcFlip' in d) { if (!e.detail || performance.now() - at > 300) flip(); } else if ('fcNo' in d) answer(false); else if ('fcOk' in d) answer(true);
+    if ('fcStart' in d) start(); else if ('fcQuit' in d) setup(); else if ('fcFlip' in d) { if (!e.detail || performance.now() - at > 300) flip(); } else if ('g' in d) answer(+d.g);
     else if ('fcKind' in d) { kind = d.fcKind; setup(); }
   });
   document.addEventListener('change', function (e) { if (e.target.matches && e.target.matches('[data-fc-scope]')) { scope = e.target.value; setup(); } });
   document.addEventListener('keydown', function (e) {
     if (!run || !root || !root.offsetParent || !root.querySelector('.fc') || e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]')) return;
     if (e.key === ' ' && !(e.target.closest && e.target.closest('button,a,input,select'))) { e.preventDefault(); flip(); }
-    else if (flipped && e.key === 'ArrowLeft') { e.preventDefault(); answer(false); } else if (flipped && e.key === 'ArrowRight') { e.preventDefault(); answer(true); }
+    else if (flipped && e.key === 'ArrowLeft') { e.preventDefault(); answer(0); } else if (flipped && e.key === 'ArrowRight') { e.preventDefault(); answer(2); } else if (flipped && /^[1-4]$/.test(e.key)) { e.preventDefault(); answer(e.key - 1); }
   });
   function open(cfg) {
     root = document.getElementById('fc-root'); ts = cfg.typeset; lessons = cfg.data.lessons; chapters = cfg.data.chapters; done = cfg.done;
@@ -3909,6 +3915,8 @@ window.IOSNav = function (cfg) {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 /*<SKIN*/</script>
+<script defer src="assets/nen-1/kho.js"></script>
+<script defer src="assets/nen-1/ban-hoc.js"></script>
 <i id="page-ready" hidden></i>
 <script>__hubShow()</script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})</script>

@@ -1,0 +1,8 @@
+/* So lich.js với thư viện ts-fsrs chính thức: node tools/test-lich.js <đường dẫn ts-fsrs/dist/index.cjs> */
+const F = require(require('path').resolve(process.argv[2])), fs = require('fs'); global.window = {}; global.localStorage = { getItem: () => null };
+eval(fs.readFileSync(__dirname + '/../assets/nen-1/lich.js', 'utf8')); const L = window.LICH, f = F.fsrs({ enable_fuzz: false, enable_short_term: true, learning_steps: [], relearning_steps: [] });
+let worst = 0, n = 0; let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+for (let k = 0; k < 400; k++) { let c = F.createEmptyCard(new Date(0)), o = null, t = 0; for (let j = 0; j < 12; j++) { const g = 1 + Math.floor(rnd() * 4), dt = j ? Math.floor(rnd() * (j % 3 ? 3 : 2 + 1.5 * o.s)) : 0; t += dt; const r = f.next(c, new Date(t * 864e5), g).card; o = L.step(o, g, dt); c = r; const e = Math.max(Math.abs(o.s - r.stability) / r.stability, Math.abs(o.f - r.difficulty)); if (e > worst) worst = e; n++; if (e > .01) { console.log('LỆCH', k, j, g, dt, o, r.stability, r.difficulty); process.exit(1); } o = { s: r.stability, f: r.difficulty }; } }
+console.log('FSRS: ' + n + ' lượt ôn, lệch lớn nhất ' + worst.toExponential(2));
+/* dữ liệu cũ: không mất lịch, mức sau luôn dài hơn mức trước, vẫn có trường cũ */
+const d = L.day(); [['m', { lv: 3, due: L.iso(d) }], ['p', { b: 2, d }], ['p', { b: -1, d }], ['h', { i: 9, e: 2.4, d }], ['h', { i: 0, e: 1.4, d }], ['m', undefined]].forEach(([k, v]) => { const p = L.plan(k, v); console.log(k, JSON.stringify(v), p.map(x => x.t).join(' | '), JSON.stringify(p[2].v)); if (!(p[1].i <= p[2].i && p[2].i < p[3].i)) throw Error('thứ tự'); if (L.due(k, p[2].v) !== d + p[2].i) throw Error('ngày'); });

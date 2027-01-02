@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#f2f2f7"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Vật lý 1 (PH1014): học từ con số không</title>
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%238944ab'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-size='13' font-weight='800' fill='white'%3EVL1%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Tự học Vật lí 1 (PH1014): 19 bài học, 135 bài tập, 3 đề và 15 mô phỏng.">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <script>try{var t=localStorage.getItem('ph-theme');document.documentElement.dataset.t=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
 <link rel="stylesheet" href="assets/katex/katex.min.css">
@@ -382,6 +384,7 @@ var B=g.ax({x0:0,x1:1.3,y0:0,y1:1000,l:W+44,xl:'S',yl:'T (K)'}),X=function(s){re
 var z=pt(k,u);g.cir(A.X(Math.log(z[0])),A.Y(Math.log(z[1])),6,g.c.tx);g.cir(X(z[3]),B.Y(z[2]),6,g.c.tx);
 return['Dãn đẳng nhiệt, nhận Q_c','Dãn đoạn nhiệt','Nén đẳng nhiệt, nhả Q_f','Nén đoạn nhiệt'][k]+'. Hiệu suất 1 − T_f/T_c = '+Math.round(100*(1-p.C/p.H))+'%.'}});
 </script>
+<script defer src="assets/nen-1/lich.js"></script>
 <script src="assets/diem-luu.js"></script>
 <script>
 'use strict';
@@ -521,8 +524,8 @@ function quizCard(q,o={}){const c=el('div','qz',`<div class="bt">${o.head||'Ki�
  c.reveal=()=>{bs.forEach((x,j)=>{x.onclick=null;if(os[j][1])x.classList.add('ok');else if(x.classList.contains('pick'))x.classList.add('no')});const x=el('div','xp',q.e);c.append(x);math(x)};o.lazy||math(c);return c}
 
 /* lịch nhắc lại: 1, 3, 7, 16, 35, 90 ngày */
-const plan=(id,g)=>{const b=(S.c[id]||{b:-1}).b;if(g==0)return{b:-1,n:1};if(g==1)return{b:Math.max(b-1,0),n:2};const k=Math.min(b+g-1,5);return{b:k,n:GAP[k]}};
-function grades(id,fn,again){const g=el('div','gr');['Quên','Khó','Nhớ','Dễ'].forEach((t,k)=>{const r=plan(id,k),b=el('button','',`${t}<small>${!k&&again?'lát nữa':r.n+' ngày'}</small>`);b.onclick=()=>{vib();S.c[id]={b:r.b,d:day(r.n)};save();fn(k,r.n)};g.append(b)});return g}
+const plan=(id,g)=>{if(window.LICH){const x=LICH.plan('p',S.c[id],D.code.toLowerCase())[g];return{v:x.v,n:Math.max(1,x.i)}}const b=(S.c[id]||{b:-1}).b;if(g==0)return{b:-1,n:1};if(g==1)return{b:Math.max(b-1,0),n:2};const k=Math.min(b+g-1,5);return{b:k,n:GAP[k]}};
+function grades(id,fn,again){const g=el('div','gr');['Quên','Khó','Nhớ','Dễ'].forEach((t,k)=>{const r=plan(id,k),b=el('button','',`${t}<small>${!k&&again?'lát nữa':r.n+' ngày'}</small>`);b.onclick=()=>{vib();S.c[id]=r.v||{b:r.b,d:day(r.n)};save();fn(k,r.n)};g.append(b)});return g}
 
 /* HỌC */
 const rings=()=>{const v=[[D.lessons.filter(l=>S.done[l.id]).length,D.lessons.length,'var(--acc)','bài đã hiểu'],[Object.keys(S.p).filter(k=>PB[k]&&S.p[k]===1).length,Object.keys(PB).length,'var(--green)','bài tập tự làm'],[CARDS.filter(c=>S.c[c.id]&&S.c[c.id].b>=2).length,CARDS.length,'var(--orange)','thẻ nhớ lâu']];
@@ -626,10 +629,12 @@ if(window.DiemLuu)SV=DiemLuu({app:D.code,name:'Vật lí 1',slug:D.code.toLowerC
  sum:()=>({n:D.lessons.filter(l=>S.done[l.id]).length,t:D.lessons.length,wrong:Q.filter(q=>S.q[q.id]===0).length,any:['done','q','p','c'].some(k=>Object.keys(S[k]||{}).length)}),
  where:()=>{const o=svAt();return o.lid?'Bài '+o.lid:txt(o.title)},hash:()=>svAt().lid?'#bai-'+svAt().lid:'',
  old:(o,nm)=>{const m=nm.match(/PH\d{4}/);if(!o.c)return'File này không phải file lưu của trang.';if((o.app||m&&m[0]||D.code)!==D.code)return'Đây là file lưu của môn khác, không phải Vật lí 1.';delete o.app;return o}});
-if(location.hash)var H0=location.hash;history.replaceState({g:0},'');tabs();go('learn');const m0=H0&&H0.match(/^#bai-(\d\d)$/);if(m0)openL(m0[1]);if(H0=='#on-the')go('cards');
+if(location.hash)var H0=location.hash;history.replaceState({g:0},'');tabs();go('learn');const m0=H0&&H0.match(/^#bai-(\d\d)$/);if(m0)openL(m0[1]);if(H0=='#on-the')go('cards');/* link sâu từ trang chủ */const mX=H0&&H0.match(/^#(bt|mp|de)-([\w-]+)$/);if(mX){const[,k,v]=mX;if(k=='bt'&&PB[v]){go('prac');openP(PB[v],PL)}if(k=='de'&&D.exams[v]){go('prac');push(exam(+v))}if(k=='mp'&&SIMS[v]){go('labs');const r=[...top().inn.querySelectorAll('button.row .m')].find(x=>x.textContent.startsWith(SIMS[v].title));r&&r.closest('button').click()}}if(H0=='#can-lam-lai'){go('prac');push({title:'Cần làm lại',body:redo})}
 window.__app={openL,openP,go,back,push,exam,PB,PL,Q,SM,D,CARDS,ROOT,review,quizSet,top,stack,flush,busy:()=>$$('.screen').some(x=>x._m),S:()=>S};
 })();
 </script>
+<script defer src="assets/nen-1/kho.js"></script>
+<script defer src="assets/nen-1/ban-hoc.js"></script>
 <i id="page-ready" hidden></i>
 <script>__hubShow()</script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})</script>
